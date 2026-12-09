@@ -277,8 +277,8 @@ export class BabyWorld {
     const pingMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#fff3a0").multiplyScalar(2.4), toneMapped: false });
     const ringMat = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffe27a").multiplyScalar(1.8), transparent: true, side: THREE.DoubleSide, toneMapped: false, depthWrite: false });
     for (let i = 0; i < 26; i++) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), pingMat); m.layers.set(NOINK);
-      const ring = new THREE.Mesh(new THREE.RingGeometry(0.1, 0.14, 24), ringMat.clone()); ring.layers.set(NOINK);
+      const m = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), pingMat); m.layers.set(NOINK);
+      const ring = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.26, 32), ringMat.clone()); ring.layers.set(NOINK);
       this.earth.add(m, ring);
       const lat = Math.sin(i * 12.9898) * 0.9, lon = (i * 2.399) % (Math.PI * 2);
       this.pings.push({ m, ring, t0: T.irgendwo + 0.25 + i * 0.14 + (i % 3) * 0.05, lat, lon });
@@ -342,10 +342,11 @@ export class BabyWorld {
       b.root.visible = vis && born > 0.001;
       this.cribs[i].visible = true;
       b.root.scale.setScalar(0.55 * Math.max(0.001, born));
+      b.root.rotation.y = (s.id === 4 || s.id === 5) && (i === A_I || i === B_I) ? 0.7 : 0;
       let face: Face = i % 3 === 0 ? "smile" : i % 3 === 1 ? "grin" : "smile";
       let armL = 0.35, armR = 0.35, bounce = 0, kick = 0.3;
       if (i === B_I) {
-        face = s.id === 5 ? (t < T.uber ? "shock" : "cheer") : s.id === 6 ? (t < T.winzig ? "cheer" : "shock") : s.id === 1 || s.id === 8 ? "proud" : "smile";
+        face = s.id === 5 ? (t < T.uber ? "shock" : "cheer") : s.id === 6 ? (t < T.winzig ? "cheer" : "shock") : s.id === 1 || s.id === 8 ? "grin" : "smile";
         if (s.id === 5 && t >= T.uber) { armL = armR = 2.4 + Math.sin(t * 9) * 0.3; bounce = Math.abs(Math.sin((t - T.uber) * 9)) * 0.5 * Math.max(0, 1 - (t - T.uber) / 1.2); kick = 1; }
         if (s.id === 6 && t < T.winzig) { armL = armR = 2.2 + Math.sin(t * 8) * 0.2; kick = 1; }
         if (s.id === 1 || s.id === 8) { armR = 0.9 + Math.sin(t * 3) * 0.15; }
@@ -400,15 +401,15 @@ export class BabyWorld {
       this.globe.updateMatrixWorld(true);
       const hops = [3, 7, 11, 15, 19];
       const tt = t - (T.irgendwo + 0.2);
-      if (tt < 0.6) { HC.position.set(GX - 1.5, 5.5 - eo(tt / 0.6) * 1.5, 2.5); HC.rotation.set(0, tt * 6, 0); }
+      if (tt < 0.6) { HC.position.set(GX - 1.5, 6.5 - eo(tt / 0.6) * 2.5, 2.5); HC.rotation.set(0, tt * 6, 0); HC.scale.setScalar(1.8); }
       else {
         const dur = (T.naechste - (T.irgendwo + 0.8)) / hops.length;
         const k = Math.min(hops.length - 1, Math.floor((tt - 0.6) / dur)), u = clamp01(((tt - 0.6) - k * dur) / dur);
         const from = k === 0 ? V(GX - 1.5, 4.0, 2.5) : this.earth.localToWorld(this.pingPos(hops[k - 1]).multiplyScalar(1.06));
         const to = this.earth.localToWorld(this.pingPos(hops[k]).multiplyScalar(1.06));
-        const p = from.clone().lerp(to, sm(u)); p.addScaledVector(p.clone().sub(V(GX, 0, 0)).normalize(), Math.sin(Math.PI * u) * 0.9);
-        if (t > T.naechste) { const last = this.earth.localToWorld(this.pingPos(hops[hops.length - 1]).multiplyScalar(1.06)); p.copy(last); }
-        HC.position.copy(p); HC.rotation.set(0.3, t * 3, 0); HC.scale.setScalar(t > T.naechste ? 0.55 * (1 + 0.25 * Math.max(0, 1 - (t - T.naechste) / 0.3)) : 0.55);
+        const p = from.clone().lerp(to, sm(u)); p.addScaledVector(p.clone().sub(V(GX, 0, 0)).normalize(), 0.35 + Math.sin(Math.PI * u) * 1.4);
+        if (t > T.naechste) { const last = this.earth.localToWorld(this.pingPos(hops[hops.length - 1]).multiplyScalar(1.06)); p.copy(last).addScaledVector(last.clone().sub(V(GX, 0, 0)).normalize(), 0.35); }
+        HC.position.copy(p); HC.rotation.set(0.3, t * 3, 0); HC.scale.setScalar(t > T.naechste ? 1.8 * (1 + 0.3 * Math.max(0, 1 - (t - T.naechste) / 0.3)) : 1.8);
       }
     }
     if (s.id !== 7) HC.scale.setScalar(0.55);
@@ -465,8 +466,8 @@ const HERO_A: Key = { t: 0, pos: [0.22, 1.36, -0.55], look: [0, 1.2, -2.05], fov
 const KEYS: Record<number, Key[]> = {
   1: [HERO_A, { t: T.todos, pos: [0.12, 1.3, -0.95], look: [0, 1.18, -2.05], fov: 31, roll: 0.02 }],
   2: [
-    { t: T.todos, pos: [0.6, 2.9, 3.6], look: [0, 0.9, -2.6], fov: 46 },
-    { t: 5.44, pos: [0.2, 2.6, 2.9], look: [0, 0.95, -2.7], fov: 44, roll: -0.02 },
+    { t: T.todos, pos: [0.3, 2.15, 1.7], look: [0, 0.95, -2.7], fov: 46 },
+    { t: 5.44, pos: [0.15, 1.95, 1.25], look: [0, 1.0, -2.7], fov: 44, roll: -0.02 },
   ],
   3: [
     { t: 5.44, pos: [PX + 0.05, 1.35, 1.05], look: [PX, 1.0, 0.0], fov: 40 },
@@ -477,23 +478,23 @@ const KEYS: Record<number, Key[]> = {
   4: [
     { t: T.stell, pos: [CLOCK_POS.x + 0.15, CLOCK_POS.y - 0.05, -3.4], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 36 },
     { t: 14.0, pos: [CLOCK_POS.x + 0.05, CLOCK_POS.y - 0.08, -3.9], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 32 },
-    { t: 14.6, pos: [-0.75, 1.75, 1.2], look: [-0.75, 1.15, -2.2], fov: 42 },
-    { t: T.doch, pos: [-0.95, 1.6, 0.6], look: [-1.1, 1.15, -2.1], fov: 40 },
+    { t: 14.6, pos: [1.5, 1.6, -0.55], look: [-1.5, 1.05, -2.2], fov: 40 },
+    { t: T.doch, pos: [1.25, 1.55, -0.75], look: [-1.5, 1.05, -2.15], fov: 36 },
   ],
   5: [
-    { t: T.doch, pos: [-0.75, 1.8, 1.4], look: [-0.75, 1.3, -2.4], fov: 46 },
-    { t: T.nasce + 0.4, pos: [-0.6, 1.65, 0.7], look: [-0.6, 1.2, -2.1], fov: 42 },
-    { t: T.natur, pos: [-0.5, 1.6, 0.4], look: [-0.5, 1.2, -2.1], fov: 40, roll: -0.02 },
+    { t: T.doch, pos: [1.45, 1.6, -0.6], look: [-1.0, 1.05, -2.15], fov: 42 },
+    { t: T.nasce + 0.4, pos: [1.2, 1.5, -0.8], look: [-0.9, 1.1, -2.1], fov: 40 },
+    { t: T.natur, pos: [1.1, 1.5, -0.9], look: [-0.9, 1.15, -2.1], fov: 38, roll: -0.02 },
   ],
   6: [
-    { t: T.natur, pos: [0.35, 1.3, -0.65], look: [-0.15, 1.35, -2.4], fov: 38 },
-    { t: T.winzig + 0.2, pos: [0.3, 1.32, -0.85], look: [-0.25, 1.45, -2.6], fov: 34, roll: 0.03 },
-    { t: T.irgendwo, pos: [0.25, 1.35, -1.0], look: [-0.3, 1.55, -2.8], fov: 32, roll: -0.03 },
+    { t: T.natur, pos: [0.4, 1.3, -0.5], look: [-0.15, 1.3, -2.4], fov: 40 },
+    { t: T.winzig + 0.2, pos: [0.35, 1.3, -0.65], look: [-0.2, 1.33, -2.5], fov: 37, roll: 0.03 },
+    { t: T.irgendwo, pos: [0.3, 1.32, -0.75], look: [-0.25, 1.4, -2.6], fov: 35, roll: -0.03 },
   ],
   7: [
-    { t: T.irgendwo, pos: [GX + 1.5, 2.0, 11.5], look: [GX, 0.4, 0], fov: 40 },
-    { t: T.naechste, pos: [GX + 0.2, 1.2, 9.0], look: [GX, 0.3, 0], fov: 40, roll: 0.03 },
-    { t: T.deshalb, pos: [GX - 0.6, 0.9, 8.0], look: [GX, 0.3, 0], fov: 38 },
+    { t: T.irgendwo, pos: [GX + 2.5, 3.0, 19.0], look: [GX, 0.6, 0], fov: 40 },
+    { t: T.naechste, pos: [GX + 0.6, 1.8, 16.0], look: [GX, 0.5, 0], fov: 40, roll: 0.03 },
+    { t: T.deshalb, pos: [GX - 0.6, 1.2, 14.5], look: [GX, 0.4, 0], fov: 38 },
   ],
   8: [
     { t: T.deshalb, pos: [0.5, 1.55, 0.6], look: [0, 1.2, -2.05], fov: 40 },
@@ -519,7 +520,7 @@ export const focusAt = (t: number, w: BabyWorld): THREE.Vector3 => {
   if (s.place === "globe") return V(GX, 0, 2.6);
   if (s.id === 4 && t < 14.6) return CLOCK_POS.clone();
   if (s.id === 2) return V(0, 1.0, -2);
-  if (s.id === 4 || s.id === 5) return w.babies[1].root.position.clone().add(V(0.6, 0.4, 0));
+  if (s.id === 4 || s.id === 5) return w.babies[s.id === 5 && t > T.nasce ? 2 : 1].root.position.clone().add(V(0, 0.45, 0));
   return w.babies[2].root.position.clone().add(V(0, 0.45, 0));
 };
 /** quanto desfoque por cena (px a 1080) */
