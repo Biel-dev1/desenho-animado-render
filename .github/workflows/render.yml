@@ -31,7 +31,7 @@ jobs:
         run: |
           mkdir -p out/${{ inputs.nome }}
           npx remotion render src/index.ts ${{ inputs.comp }} out/${{ inputs.nome }}/video.mp4 \
-            --codec h264 --crf 16 --gl=swangle --concurrency=100% ${{ inputs.extra }}
+            --codec h264 --crf 16 --gl=swangle --concurrency=100% --timeout=600000 ${{ inputs.extra }}
       - name: Juntar som (se existir audio/<nome>/mix.wav)
         run: |
           if [ -f "audio-final/${{ inputs.nome }}/mix.wav" ]; then
