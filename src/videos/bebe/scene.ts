@@ -130,12 +130,12 @@ const skyMat = new THREE.ShaderMaterial({
 });
 
 // posições
-const CRIBS: [number, number][] = [[-3, -2], [-1.5, -2], [0, -2], [1.5, -2], [3, -2], [-2.25, -3.6], [-0.75, -3.6], [0.75, -3.6], [2.25, -3.6]];
+const CRIBS: [number, number][] = [[-3, -2], [-1.08, -2], [0, -2], [1.5, -2], [3, -2], [-2.25, -3.6], [-0.75, -3.6], [0.75, -3.6], [2.25, -3.6]];
 const A_I = 1, B_I = 2; // bebê A (o anterior) e B ("você")
 const ONESIES = ["#f2c14e", "#f29bb8", "#7ec8f0", "#9ad37a", "#c3a0e8", "#f0a060", "#8fd8c8", "#f2c14e", "#f29bb8"];
 const SKINS = ["#ffd9b8", "#f6caa0", "#ffd9b8", "#c99067", "#ffe0c8", "#8a5a3c", "#f1c7a0", "#e9b98e", "#ffd9b8"];
 const HAIRS = ["#c9893a", "#3a2418", "#6a4a30", "#1d1612", "#e0b060", "#1d1612", "#5a3b2a", "#2a201a", "#c9893a"];
-const CLOCK_POS = V(-0.75, 2.45, -5.85);
+const CLOCK_POS = V(-0.54, 2.45, -5.85);
 
 export class BabyWorld {
   root = new THREE.Group();
@@ -477,13 +477,13 @@ const KEYS: Record<number, Key[]> = {
   4: [
     { t: T.stell, pos: [CLOCK_POS.x + 0.15, CLOCK_POS.y - 0.05, -3.4], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 36 },
     { t: 14.0, pos: [CLOCK_POS.x + 0.05, CLOCK_POS.y - 0.08, -3.9], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 32 },
-    { t: 14.6, pos: [-0.75, 2.35, 2.0], look: [-0.75, 1.05, -2.3], fov: 49 },
-    { t: T.doch, pos: [-0.75, 2.25, 1.6], look: [-0.75, 1.05, -2.3], fov: 48 },
+    { t: 14.6, pos: [-0.54, 2.4, 2.3], look: [-0.54, 1.0, -2.3], fov: 50 },
+    { t: T.doch, pos: [-0.54, 2.35, 2.0], look: [-0.54, 1.0, -2.3], fov: 50 },
   ],
   5: [
-    { t: T.doch, pos: [-0.75, 2.25, 1.6], look: [-0.75, 1.05, -2.3], fov: 48 },
-    { t: T.nasce + 0.4, pos: [-0.7, 2.15, 1.3], look: [-0.7, 1.05, -2.3], fov: 47 },
-    { t: T.natur, pos: [-0.65, 2.1, 1.1], look: [-0.65, 1.05, -2.3], fov: 46, roll: -0.02 },
+    { t: T.doch, pos: [-0.54, 2.35, 2.0], look: [-0.54, 1.0, -2.3], fov: 50 },
+    { t: T.nasce + 0.4, pos: [-0.52, 2.3, 1.75], look: [-0.52, 1.0, -2.3], fov: 50 },
+    { t: T.natur, pos: [-0.5, 2.25, 1.6], look: [-0.5, 1.02, -2.3], fov: 49, roll: -0.02 },
   ],
   6: [
     { t: T.natur, pos: [0.4, 1.38, -0.5], look: [-0.15, 1.05, -2.4], fov: 40 },
