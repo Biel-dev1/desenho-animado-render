@@ -342,7 +342,6 @@ export class BabyWorld {
       b.root.visible = vis && born > 0.001;
       this.cribs[i].visible = true;
       b.root.scale.setScalar(0.55 * Math.max(0.001, born));
-      b.root.rotation.y = (s.id === 4 || s.id === 5) && (i === A_I || i === B_I) ? 0.7 : 0;
       let face: Face = i % 3 === 0 ? "smile" : i % 3 === 1 ? "grin" : "smile";
       let armL = 0.35, armR = 0.35, bounce = 0, kick = 0.3;
       if (i === B_I) {
@@ -478,18 +477,18 @@ const KEYS: Record<number, Key[]> = {
   4: [
     { t: T.stell, pos: [CLOCK_POS.x + 0.15, CLOCK_POS.y - 0.05, -3.4], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 36 },
     { t: 14.0, pos: [CLOCK_POS.x + 0.05, CLOCK_POS.y - 0.08, -3.9], look: [CLOCK_POS.x, CLOCK_POS.y, -5.85], fov: 32 },
-    { t: 14.6, pos: [1.5, 1.6, -0.55], look: [-1.5, 1.05, -2.2], fov: 40 },
-    { t: T.doch, pos: [1.25, 1.55, -0.75], look: [-1.5, 1.05, -2.15], fov: 36 },
+    { t: 14.6, pos: [-0.75, 2.35, 2.0], look: [-0.75, 1.05, -2.3], fov: 49 },
+    { t: T.doch, pos: [-0.75, 2.25, 1.6], look: [-0.75, 1.05, -2.3], fov: 48 },
   ],
   5: [
-    { t: T.doch, pos: [1.45, 1.6, -0.6], look: [-1.0, 1.05, -2.15], fov: 42 },
-    { t: T.nasce + 0.4, pos: [1.2, 1.5, -0.8], look: [-0.9, 1.1, -2.1], fov: 40 },
-    { t: T.natur, pos: [1.1, 1.5, -0.9], look: [-0.9, 1.15, -2.1], fov: 38, roll: -0.02 },
+    { t: T.doch, pos: [-0.75, 2.25, 1.6], look: [-0.75, 1.05, -2.3], fov: 48 },
+    { t: T.nasce + 0.4, pos: [-0.7, 2.15, 1.3], look: [-0.7, 1.05, -2.3], fov: 47 },
+    { t: T.natur, pos: [-0.65, 2.1, 1.1], look: [-0.65, 1.05, -2.3], fov: 46, roll: -0.02 },
   ],
   6: [
-    { t: T.natur, pos: [0.4, 1.3, -0.5], look: [-0.15, 1.3, -2.4], fov: 40 },
-    { t: T.winzig + 0.2, pos: [0.35, 1.3, -0.65], look: [-0.2, 1.33, -2.5], fov: 37, roll: 0.03 },
-    { t: T.irgendwo, pos: [0.3, 1.32, -0.75], look: [-0.25, 1.4, -2.6], fov: 35, roll: -0.03 },
+    { t: T.natur, pos: [0.4, 1.38, -0.5], look: [-0.15, 1.05, -2.4], fov: 40 },
+    { t: T.winzig + 0.2, pos: [0.35, 1.38, -0.65], look: [-0.2, 1.08, -2.5], fov: 37, roll: 0.03 },
+    { t: T.irgendwo, pos: [0.3, 1.4, -0.75], look: [-0.25, 1.15, -2.6], fov: 35, roll: -0.03 },
   ],
   7: [
     { t: T.irgendwo, pos: [GX + 2.5, 3.0, 19.0], look: [GX, 0.6, 0], fov: 40 },
