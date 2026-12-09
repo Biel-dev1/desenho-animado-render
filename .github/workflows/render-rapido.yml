@@ -1,0 +1,106 @@
+name: Render rapido (em pedacos)
+on:
+  workflow_dispatch:
+    inputs:
+      comp:
+        description: "Composicao (ex.: Dumont3D)"
+        required: true
+        default: "Dumont3D"
+      nome:
+        description: "Nome do video"
+        required: true
+        default: "teste"
+      partes:
+        description: "Em quantos pedacos dividir (max 20)"
+        required: true
+        default: "20"
+      frames:
+        description: "Opcional: so um trecho, ex. 0-89 (vazio = video inteiro)"
+        required: false
+        default: ""
+      extra:
+        description: "Opcoes extras do remotion"
+        required: false
+        default: ""
+
+jobs:
+  planejar:
+    runs-on: ubuntu-latest
+    outputs:
+      matriz: ${{ steps.m.outputs.matriz }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - id: m
+        env:
+          COMP: ${{ inputs.comp }}
+          PARTES: ${{ inputs.partes }}
+          FRAMES: ${{ inputs.frames }}
+        run: |
+          if [ -n "$FRAMES" ]; then INI=${FRAMES%-*}; FIM=${FRAMES#*-}; else
+            TOTAL=$(npx remotion compositions src/index.ts 2>/dev/null | awk -v c="$COMP" '$1==c {print $4}')
+            [ -n "$TOTAL" ] || { echo "Composicao $COMP nao encontrada"; exit 1; }
+            INI=0; FIM=$((TOTAL-1)); fi
+          node -e '
+            const [ini,fim,p]=[+process.argv[1],+process.argv[2],Math.min(20,Math.max(1,+process.argv[3]))];
+            const n=fim-ini+1, tam=Math.ceil(n/p), out=[];
+            for(let i=0,a=ini;a<=fim;i++,a+=tam) out.push({i:String(i).padStart(2,"0"),f:a+"-"+Math.min(fim,a+tam-1)});
+            console.log("matriz="+JSON.stringify(out));' "$INI" "$FIM" "$PARTES" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+
+  render:
+    needs: planejar
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: true
+      max-parallel: 20
+      matrix:
+        parte: ${{ fromJson(needs.planejar.outputs.matriz) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libnss3 libgbm1 libasound2t64
+      - run: npm ci --no-audit --no-fund
+      - name: Render do pedaco ${{ matrix.parte.i }} (quadros ${{ matrix.parte.f }})
+        env:
+          COMP: ${{ inputs.comp }}
+          EXTRA: ${{ inputs.extra }}
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts "$COMP" out/parte_${{ matrix.parte.i }}.mp4 \
+            --frames=${{ matrix.parte.f }} --codec h264 --crf 16 --gl=swangle \
+            --concurrency=100% --timeout=600000 --muted $EXTRA
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parte_${{ matrix.parte.i }}
+          path: out/parte_${{ matrix.parte.i }}.mp4
+          retention-days: 1
+
+  juntar:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { pattern: parte_*, merge-multiple: true, path: partes }
+      - env:
+          NOME: ${{ inputs.nome }}
+        run: |
+          mkdir -p final
+          ls partes/*.mp4 | sort | sed "s|^|file '$PWD/|; s|$|'|" > lista.txt
+          ffmpeg -y -f concat -safe 0 -i lista.txt -c copy final/video.mp4
+          if [ -f "audio-final/$NOME/mix.wav" ]; then
+            ffmpeg -y -i final/video.mp4 -i "audio-final/$NOME/mix.wav" -map 0:v:0 -map 1:a:0 \
+              -c:v copy -c:a aac -b:a 192k -shortest "final/$NOME.mp4" && rm final/video.mp4
+          fi
+          ls -la final
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.nome }}
+          path: final/*.mp4
+          retention-days: 7
