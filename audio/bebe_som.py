@@ -2,7 +2,7 @@
 # Uso: python3 bebe_som.py de|pt   -> ../audio-final/bebe-<lang>/mix.wav (48 kHz, duração exata do vídeo)
 import sys, os, subprocess, json
 import numpy as np
-from dsp import SR, ns, tt, rng, lp, hp, bp, fades, place, st, write_wav, read_wav, dbg, pan
+from dsp import SR, ns, tt, rng, lp, hp, bp, fades, place, st, write_wav, read_wav, dbg, pan, peq, shelf
 from instruments import musicbox, glock, pluck, pad, triangle, m2f
 from sfx_gen import whoosh
 
@@ -28,7 +28,16 @@ voz_mp3 = os.path.join(BASE, "public", "bebe", f"voz-{LANG}.mp3")
 voz_wav = os.path.join(BASE, "audio-final", f"bebe-{LANG}", "voz.wav")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", voz_mp3, "-ar", str(SR), "-ac", "1", voz_wav], check=True)
 v, _ = read_wav(voz_wav)
-voz = np.zeros((2, N)); place(voz, v[0][: N], 0.0)
+vv = v[0]
+if LANG == "de":
+    # voz alemã vinha abafada: grave demais e buraco nos médios (600-2000 Hz). Limpa o grave e devolve a presença.
+    vv = hp(vv, 95)
+    vv = shelf(vv, 220, -3.5, "low")
+    vv = peq(vv, 380, -2.0, 1.2)
+    vv = peq(vv, 1300, 4.5, 0.7)
+    vv = peq(vv, 3200, 2.5, 1.0)
+    vv = shelf(vv, 8000, 1.5, "high")
+voz = np.zeros((2, N)); place(voz, vv[: N], 0.0)
 
 # ---------------------------------------------------------------- efeitos
 fx = np.zeros((2, N))
@@ -127,11 +136,11 @@ mus *= env[None, :]
 # ---------------------------------------------------------------- mixagem: voz intocada, música abaixando sob a voz
 vabs = np.abs(voz[0]); w = int(SR * 0.12)
 envv = np.convolve(vabs, np.ones(w) / w, mode="same")
-duck = np.where(envv > 0.01, dbg(-7), 1.0)
+duck = np.where(envv > 0.01, dbg(-9), 1.0)
 w2 = int(SR * 0.25); duck = np.convolve(duck, np.ones(w2) / w2, mode="same")
 def rms(x): return float(np.sqrt(np.mean(x ** 2)) + 1e-9)
 voz_r = rms(voz[0][envv > 0.01])
-mus *= (voz_r / rms(mus)) * dbg(-17) ; mus *= duck[None, :]
+mus *= (voz_r / rms(mus)) * dbg(-27) ; mus *= duck[None, :]
 fx *= (voz_r / max(rms(fx[:, np.abs(fx[0]) > 1e-4]), 1e-6)) * dbg(-9)
 mix = voz + mus + fx
 pk = np.max(np.abs(mix))
