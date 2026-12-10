@@ -101,6 +101,6 @@ export const NomeShort: React.FC = () => (
       camera={{ fov: 40, near: 0.1, far: 1500 }}>
       <Inner />
     </ThreeCanvas>
-    <Captions />
+    {/* legenda NÃO entra no render 3D: é feita depois (scripts/legendas.py) */}
   </AbsoluteFill>
 );
