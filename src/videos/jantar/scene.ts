@@ -37,7 +37,7 @@ export const SHOTS: Shot[] = [
   S(10, T.schreibt, T.schaust, [0, 0, 0], [0, 0, 0], 30, [0, 0, 0], [0, 0, 0], 28, 15),                 // segue o bloquinho
   S(11, T.schaust, T.steckt, [0.8, 1.65, 2.1], [-0.5, 1.05, 0], 40, [0.7, 1.62, 1.95], [-0.5, 1.07, 0], 38, 8),
   S(12, T.steckt, T.ploetzlich, [0, 0, 0], [0, 0, 0], 34, [0, 0, 0], [0, 0, 0], 32, 13),              // segue o papel
-  S(13, T.ploetzlich, T.bauch, [0.3, 1.6, 2.7], [0.5, 1.0, 0], 38, [0.3, 1.58, 2.5], [0.52, 1.02, 0], 36, 7),
+  S(13, T.ploetzlich, T.bauch, [-2.2, 1.7, 1.0], [0.6, 1.0, 0], 40, [-2.05, 1.68, 0.95], [0.6, 1.02, 0], 38, 7),
   S(14, T.bauch, T.verschw, [0.9, 1.7, 3.9], [-0.3, 1.1, -0.4], 42, [0.6, 1.65, 3.6], [-1.0, 1.1, -0.6], 42, 6),
   S(15, T.verschw, T.fuenf, [1.6, 1.9, 2.0], [-3.0, 1.1, -1.2], 42, [1.5, 1.9, 1.9], [-3.8, 1.1, -1.5], 42, 6),
   S(16, T.fuenf, T.essen, [-3.3, 1.9, -0.6], [-4.0, 2.1, -3.45], 42, [-3.35, 1.92, -0.8], [-4.0, 2.1, -3.45], 40, 6),
@@ -561,7 +561,10 @@ export class DinnerWorld {
     const w = lerp(clamp01(u), sm(u), 0.4);
     let pos = VA(s.p0).lerp(VA(s.p1), w), look = VA(s.l0).lerp(VA(s.l1), w);
     let fov = lerp(s.f0, s.f1, w);
-    if (s.id === 10) { look = padW.clone().add(V(0, -0.1, 0)); pos = padW.clone().add(V(-0.9 + w * 0.1, 0.45, 0.75 - w * 0.05)); fov = 38; }
+    if (s.id === 10) {
+      if (t < T.mitten) { look = V(0.5, 1.2, 0.7); pos = V(0.15 + w * 0.05, 1.55, -1.7); fov = 38; }   // garçom escrevendo, de frente
+      else { look = padW.clone(); pos = padW.clone().add(V(-0.55, 0.32, 0.35)); fov = 34; }          // o número no papel
+    }
     if (s.id === 12) { look = V(0.85, 0.8, 0.2); pos = V(2.1 - w * 0.08, 1.45, 1.9 - w * 0.06); fov = 40; }
     if (s.id === 24) { look = V(5.0, 1.45, -1.48); pos = V(2.6 + w * 0.2, 1.6, -1.5); fov = 30; }
     if (s.id === 21) {

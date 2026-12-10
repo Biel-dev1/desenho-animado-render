@@ -15,11 +15,15 @@ from sfx_gen import clink
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(AQUI, "..")
 LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
-DUR = 45.0
+import json
+CENA = json.load(open(os.path.join(BASE, "audio-final", f"jantar-{LANG}", "cena.json")))
+_A = np.array(CENA["anch"])
+F = lambda old: float(np.interp(old, _A[:, 1], _A[:, 0]))  # tempo da coreografia -> tempo do vídeo novo
+DUR = CENA["dur"]
 N = ns(DUR)
 r = rng(23)
-SIL_A, SIL_B = 32.2, 32.92  # silêncio antes da virada
-T = dict(kellner=8.42, fuenf=23.96, halbe=28.36, siehst=34.06, kuessen=36.28, ehering=37.04, was=38.76, eins=39.66)
+SIL_A, SIL_B = F(32.2), F(32.92)  # silêncio antes da virada
+T = {k_: F(v_) for k_, v_ in dict(kellner=8.42, fuenf=23.96, halbe=28.36, siehst=34.06, kuessen=36.28, ehering=37.04, was=38.76, eins=39.66).items()}
 
 # ---------------------------------------------------------------- voz (as duas já vêm no tempo do vídeo)
 v, _ = read_wav(os.path.join(BASE, "audio-final", f"jantar-{LANG}", "voz.wav"))
@@ -98,7 +102,7 @@ place(amb, np.stack([bab * aenv, np.roll(bab, 700) * aenv]), 0)
 # ---------------------------------------------------------------- efeitos (UM por vez)
 fx = np.zeros((2, N))
 # talheres: tilintares soltos só no começo
-for t0 in [0.9, 2.6, 4.4, 6.9]:
+for t0 in [F(x_) for x_ in [0.9, 2.6, 4.4, 6.9]]:
     c = clink(r, f0=r.uniform(2600, 3800), dur=0.18, bright=0.7)
     place(fx, pan(c * 0.6, r.uniform(-0.5, 0.5)), t0)
 # tique-taque acelerando com o relógio (24 -> 32,2)

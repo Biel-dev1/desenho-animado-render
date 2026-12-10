@@ -4,7 +4,9 @@ import json, os, subprocess, sys
 
 limpo, lang, saida = sys.argv[1:4]
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPLIT, DUR, OPT1, OLEN, FREEZE = 39.66, 45.0, 45.0, 5.34, 0.8
+_C = json.load(open(f"{BASE}/audio-final/jantar-{lang}/cena.json"))
+SPLIT, DUR, FREEZE = _C["split"], _C["dur"], 0.8
+OPT1, OLEN = DUR, DUR - SPLIT
 W = json.load(open(f"{BASE}/audio-final/jantar-{lang}/words.json"))
 mix = f"{BASE}/audio-final/jantar-{lang}/mix.wav"
 tmp = os.path.splitext(saida)[0]
