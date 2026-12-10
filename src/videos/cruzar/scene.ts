@@ -5,6 +5,7 @@
 import * as THREE from "three";
 import { Char, toon, suitcase, Look } from "../dumont3d/chars";
 import { NOINK } from "../pisa/ink";
+import { getInputProps } from "remotion";
 
 export const FPS = 30;
 export const DUR = 55.9;
@@ -194,7 +195,7 @@ export class CrossWorld {
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(700, 32, 16), skyMat);
     this.sky.layers.set(NOINK); this.sky.frustumCulled = false;
     R.add(this.sky, this.hemi, this.sun, this.sun.target);
-    this.sun.castShadow = true; this.sun.shadow.mapSize.set(2048, 2048);
+    this.sun.castShadow = true; const sm0 = (getInputProps() as { sombra?: number }).sombra ?? 2048; this.sun.shadow.mapSize.set(sm0, sm0);
     this.sun.shadow.bias = -0.0003; this.sun.shadow.normalBias = 0.02;
 
     // ============ RUA ============

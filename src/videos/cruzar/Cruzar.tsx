@@ -41,7 +41,7 @@ const Inner: React.FC = () => {
   const size = useThree((st) => st.size);
   const nopost = (getInputProps() as { nopost?: boolean }).nopost;
   const composer = useMemo(() => {
-    const c = new EffectComposer(gl, { multisampling: 4, frameBufferType: THREE.HalfFloatType });
+    const c = new EffectComposer(gl, { multisampling: (getInputProps() as { msaa?: number }).msaa ?? 4, frameBufferType: THREE.HalfFloatType });
     c.addPass(new RenderPass(scene, camera));
     c.addPass(fx.ink);
     c.addPass(new EffectPass(camera, fx.lens.pre));

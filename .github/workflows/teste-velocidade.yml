@@ -1,0 +1,53 @@
+name: Teste de velocidade
+on:
+  workflow_dispatch:
+    inputs:
+      comp: { description: "Composicao", required: true, default: "CruzarPT" }
+      quadros: { description: "Trecho de quadros", required: true, default: "1090-1113" }
+jobs:
+  teste:
+    strategy:
+      fail-fast: false
+      matrix:
+        v:
+          - { nome: "A-normal", os: ubuntu-latest, conc: "100%", gl: swangle, props: "{}" }
+          - { nome: "B-conc1", os: ubuntu-latest, conc: "1", gl: swangle, props: "{}" }
+          - { nome: "C-conc2", os: ubuntu-latest, conc: "2", gl: swangle, props: "{}" }
+          - { nome: "D-conc4", os: ubuntu-latest, conc: "4", gl: swangle, props: "{}" }
+          - { nome: "E-sem-msaa", os: ubuntu-latest, conc: "100%", gl: swangle, props: "{\"msaa\":0}" }
+          - { nome: "F-sombra1024", os: ubuntu-latest, conc: "100%", gl: swangle, props: "{\"sombra\":1024}" }
+          - { nome: "G-msaa2-sombra1024", os: ubuntu-latest, conc: "100%", gl: swangle, props: "{\"msaa\":2,\"sombra\":1024}" }
+          - { nome: "H-gl-angle", os: ubuntu-latest, conc: "100%", gl: angle, props: "{}" }
+          - { nome: "I-arm", os: ubuntu-24.04-arm, conc: "100%", gl: swangle, props: "{}" }
+    runs-on: ${{ matrix.v.os }}
+    steps:
+      - run: echo "INICIO=$(date +%s)" >> $GITHUB_ENV; nproc; free -g | head -2
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: sudo apt-get install -y -q --no-install-recommends libnss3 libgbm1 libasound2t64 || (sudo apt-get update -q && sudo apt-get install -y -q libnss3 libgbm1 libasound2t64)
+      - id: nm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('package-lock.json') }}-v1
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
+      - name: Empacotar (bundle) sozinho, pra medir
+        run: |
+          echo "PREP=$(( $(date +%s) - INICIO ))" >> $GITHUB_ENV
+          a=$(date +%s); npx remotion bundle src/index.ts --out-dir=bundle >/dev/null 2>&1 || echo "bundle falhou"; echo "BUNDLE=$(( $(date +%s) - a ))" >> $GITHUB_ENV
+      - name: Render do trecho
+        env: { PROPS: "${{ matrix.v.props }}" }
+        run: |
+          src=src/index.ts; [ -f bundle/index.html ] && src=bundle
+          a=$(date +%s)
+          npx remotion render $src "${{ inputs.comp }}" out/t.mp4 --frames=${{ inputs.quadros }} --codec h264 --crf 16 \
+            --gl=${{ matrix.v.gl }} --concurrency=${{ matrix.v.conc }} --timeout=600000 --muted --props="$PROPS"
+          b=$(date +%s); I=${{ inputs.quadros }}; N=$(( ${I#*-} - ${I%-*} + 1 ))
+          R="{\"nome\":\"${{ matrix.v.nome }}\",\"nucleos\":$(nproc),\"preparo_s\":$PREP,\"bundle_s\":$BUNDLE,\"render_s\":$((b-a)),\"quadros\":$N,\"s_por_quadro\":$(echo "scale=2; ($b-$a)/$N" | bc)}"
+          echo "$R" | tee resultado.json; echo "$R" >> $GITHUB_STEP_SUMMARY
+          ffmpeg -v error -y -ss 0.3 -i out/t.mp4 -frames:v 1 foto.jpg || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "r-${{ matrix.v.nome }}", path: "resultado.json\nfoto.jpg", retention-days: 3 }
