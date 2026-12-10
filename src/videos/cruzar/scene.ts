@@ -237,7 +237,7 @@ export class CrossWorld {
         if (9 - x > 0.6) { w = 9 - x; building(x + w / 2, w, h, -4.2, 1, i); }
         // prédio da porta (plano 10): fachada em pedaços, porta de vidro aberta no meio, saguão escuro atrás
         const h2 = 12;
-        R.add(mesh(box(5.2, h2, 6), toon("#a9a39a"), V(12, h2 / 2, -7.2 - 0.3), { cast: true }));  // atrás
+        R.add(mesh(box(6, h2, 6), toon("#a9a39a"), V(12, h2 / 2, -10.95), { cast: true }));  // atrás do saguão
         R.add(mesh(box(2.0, h2, 0.4), toon("#a9a39a"), V(10.0, h2 / 2, -4.4)));
         R.add(mesh(box(2.0, h2, 0.4), toon("#a9a39a"), V(14.0, h2 / 2, -4.4)));
         R.add(mesh(box(2.0, h2 - 2.6, 0.4), toon("#a9a39a"), V(12, 2.6 + (h2 - 2.6) / 2, -4.4)));
@@ -270,7 +270,7 @@ export class CrossWorld {
     shelter.position.set(-20, 0.12, -1.2); R.add(shelter);
     // árvores e postes na calçada
     for (let x = -60; x <= 60; x += 9) {
-      if (Math.abs(x - 25) < 4 || Math.abs(x + 20) < 3 || Math.abs(x - 12) < 2) continue;
+      if (Math.abs(x - 25) < 4 || Math.abs(x + 20) < 3 || Math.abs(x - 12) < 2 || (x > -9 && x < -3)) continue;
       R.add(mesh(new THREE.CylinderGeometry(0.1, 0.14, 2.6, 8), toon("#5a3f2c"), V(x + 0.5, 1.3, -0.1), { cast: true }));
       R.add(mesh(new THREE.SphereGeometry(1.0, 12, 10), toon("#5f7a52"), V(x + 0.5, 3.1, -0.1), { cast: true }));
     }
@@ -654,16 +654,16 @@ const KEYS: Record<number, Key[]> = {
   3: [{ t: 6.6, pos: [PM + 0.6, 1.8, 9.2], look: [PM, 1.2, 0], fov: 44 }, { t: 8.4, pos: [PM + 0.4, 1.78, 8.6], look: [PM, 1.2, 0], fov: 43 }],
   4: [{ t: 8.4, pos: [29, 11, 9], look: [25, 0, 3.5], fov: 42 }, { t: 10.9, pos: [28.4, 10.6, 8.6], look: [25, 0, 3.8], fov: 40 }],
   5: [{ t: 10.9, pos: [-18.7, 1.5, 3.3], look: [-19.7, 1.3, -0.4], fov: 34 }, { t: 13.4, pos: [-18.9, 1.5, 2.8], look: [-19.7, 1.3, -0.4], fov: 32 }],
-  6: [{ t: 13.4, pos: [-8.0, 1.3, 2.5], look: [-8.0, 1.2, -1.45], fov: 40 }, { t: 15.45, pos: [-7.8, 1.3, 2.3], look: [-7.8, 1.2, -1.45], fov: 39 }],
+  6: [{ t: 13.4, pos: [-11.7, 1.45, -1.35], look: [-7.5, 1.25, -1.42], fov: 36 }, { t: 15.45, pos: [-9.7, 1.45, -1.35], look: [-5.4, 1.25, -1.42], fov: 36 }],
   7: [{ t: 15.45, pos: [-13.8, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 34 }, { t: 17.55, pos: [-13.4, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 33 }],
-  8: [{ t: 17.55, pos: [PB + 0.95, 1.58, 0.95], look: [PB - 0.35, 1.1, -0.7], fov: 48 }, { t: 20.65, pos: [PB + 0.85, 1.56, 0.92], look: [PB - 0.35, 1.1, -0.7], fov: 46 }],
+  8: [{ t: 17.55, pos: [PB - 1.75, 1.72, 0.35], look: [PB - 0.2, 1.25, -0.6], fov: 44 }, { t: 20.65, pos: [PB - 1.6, 1.7, 0.3], look: [PB - 0.2, 1.25, -0.6], fov: 42 }],
   9: [{ t: 20.65, pos: [-34.4, 1.5, 3.4], look: [-34.5, 1.2, -1.6], fov: 36 }, { t: 25.35, pos: [-34.5, 1.5, 2.9], look: [-34.5, 1.2, -1.6], fov: 34 }],
   10: [{ t: 25.35, pos: [13.6, 1.6, 1.9], look: [11.2, 1.15, -3.7], fov: 44 }, { t: 28.5, pos: [13.5, 1.6, 1.6], look: [11.5, 1.15, -3.4], fov: 43 }],
   11: [{ t: 28.5, pos: [PS + 1.5, 3.2, 10.5], look: [PS, 2.4, 0], fov: 42 }, { t: 31.45, pos: [PS + 1.0, 3.0, 9.6], look: [PS + 0.2, 2.6, 0], fov: 40 }],
   12: [{ t: 31.45, pos: [PS - 2.5, 3.85, 2.1], look: [PS, 3.95, -0.1], fov: 36 }, { t: 34.25, pos: [PS - 2.4, 3.85, 1.95], look: [PS + 0.2, 4.0, -0.1], fov: 34 }],
-  13: [{ t: 34.25, pos: [-4.7, 1.6, -0.6], look: [-2.4, 1.42, -1.75], fov: 30 }, { t: 36.75, pos: [-5.3, 1.58, -0.65], look: [-3.4, 1.42, -1.75], fov: 29 }],
+  13: [{ t: 34.25, pos: [-4.8, 1.6, -0.5], look: [-2.4, 1.38, -1.75], fov: 34 }, { t: 36.75, pos: [-5.4, 1.58, -0.55], look: [-3.4, 1.38, -1.75], fov: 33 }],
   14: [{ t: 36.75, pos: [5.2, 1.6, -0.75], look: [6.2, 1.42, -3.0], fov: 30 }, { t: 38.25, pos: [5.3, 1.6, -0.9], look: [6.2, 1.42, -3.0], fov: 29 }],
-  15: [{ t: 38.25, pos: [-4.6, 1.6, 0.6], look: [-4.3, 1.35, -2.0], fov: 32 }, { t: 42.55, pos: [-6.6, 1.6, 0.4], look: [-6.2, 1.38, -2.0], fov: 30 }],
+  15: [{ t: 38.25, pos: [-4.6, 1.6, 1.4], look: [-4.3, 1.35, -2.0], fov: 32 }, { t: 42.55, pos: [-6.6, 1.6, 1.2], look: [-6.2, 1.38, -2.0], fov: 30 }],
   16: [{ t: 42.55, pos: [-1.6, 1.75, -1.1], look: [-6.5, 1.3, -1.6], fov: 34 }, { t: 44.35, pos: [-1.8, 1.8, -1.1], look: [-7.0, 1.3, -1.6], fov: 33 }],
   17: [{ t: 44.35, pos: [-1.5, 3.2, 7.5], look: [-1.5, 0.8, -1.6], fov: 44 }, { t: 46.4, pos: [-1.5, 8.5, 10.6], look: [-1.5, 0.4, -1.6], fov: 46 }],
   18: [{ t: 46.4, pos: [19.5, 15, 9.8], look: [25, 0, 3.5], fov: 50 }, { t: 52.4, pos: [19.0, 17.5, 10.2], look: [25, 0, 3.5], fov: 48 }],
@@ -695,6 +695,7 @@ export const focusAt = (t: number, w: CrossWorld): THREE.Vector3 => {
     case 8: return V(PB - 0.3, 1.15, -0.5);
     case 9: return V(-34.5, 1.35, -1.6);
     case 10: return w.hero.root.position.clone().add(V(0, 1.3, 0));
+    case 2: return head(w.stranger);
     default: return head(w.hero);
   }
 };
