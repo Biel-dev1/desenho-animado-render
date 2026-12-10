@@ -562,7 +562,7 @@ export class DinnerWorld {
     let pos = VA(s.p0).lerp(VA(s.p1), w), look = VA(s.l0).lerp(VA(s.l1), w);
     let fov = lerp(s.f0, s.f1, w);
     if (s.id === 10) {
-      if (t < T.mitten) { look = V(0.5, 1.2, 0.7); pos = V(0.15 + w * 0.05, 1.55, -1.7); fov = 38; }   // garçom escrevendo, de frente
+      if (t < T.mitten) { look = V(0.45, 1.1, 0.5); pos = V(-0.4 + w * 0.05, 1.75, -2.7); fov = 42; }   // garçom escrevendo, de frente
       else { look = padW.clone(); pos = padW.clone().add(V(-0.55, 0.32, 0.35)); fov = 34; }          // o número no papel
     }
     if (s.id === 12) { look = V(0.85, 0.8, 0.2); pos = V(2.1 - w * 0.08, 1.45, 1.9 - w * 0.06); fov = 40; }
