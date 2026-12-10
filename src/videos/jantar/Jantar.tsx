@@ -9,9 +9,21 @@ import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, Ton
 import { InkPass, noInkFallback } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../pisa/grade";
-import { DinnerWorld, TOTAL, FPS } from "./scene";
+import { DinnerWorld, FPS, DUR, OPT_LEN } from "./scene";
+import { CENA } from "./cena";
 
-export const JANTAR_FRAMES = TOTAL;
+type Lang = "de" | "pt";
+const optNew = (l: Lang) => CENA[l].dur - CENA[l].split;
+export const framesFor = (l: Lang) => Math.round((CENA[l].dur + 2 * optNew(l)) * FPS);
+/** tempo do vídeo novo (voz normal) -> tempo da coreografia */
+const toOld = (l: Lang, tn: number) => {
+  const c = CENA[l], A = c.anch as unknown as [number, number][];
+  if (tn >= c.dur) { const k = Math.floor((tn - c.dur) / optNew(l)); const u = (tn - c.dur) / optNew(l) - k; return DUR + Math.min(k, 1) * OPT_LEN + u * OPT_LEN; }
+  let i = 0; while (i < A.length - 2 && tn >= A[i + 1][0]) i++;
+  const [n0, o0] = A[i], [n1, o1] = A[i + 1];
+  return o0 + (o1 - o0) * Math.max(0, Math.min(1, (tn - n0) / (n1 - n0)));
+};
+
 
 const makeBloom = () => {
   const b = new BloomEffect({ blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6 });
@@ -22,8 +34,8 @@ const makeBloom = () => {
 };
 const fwd = new THREE.Vector3();
 
-const Inner: React.FC = () => {
-  const t = useCurrentFrame() / FPS;
+const Inner: React.FC<{ lang: Lang }> = ({ lang }) => {
+  const t = toOld(lang, useCurrentFrame() / FPS);
   const { camera, scene } = useThree();
   const world = useMemo(() => new DinnerWorld(), []);
   const fx = useMemo(() => ({
@@ -59,11 +71,11 @@ const Inner: React.FC = () => {
   return <primitive object={world.root} dispose={null} />;
 };
 
-export const JantarShort: React.FC = () => (
+export const JantarShort: React.FC<{ lang: Lang }> = ({ lang }) => (
   <AbsoluteFill style={{ background: "#1a1210" }}>
     <ThreeCanvas width={1080} height={1920} shadows gl={{ alpha: false, antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
       camera={{ fov: 40, near: 0.05, far: 80 }}>
-      <Inner />
+      <Inner lang={lang} />
     </ThreeCanvas>
     {/* legenda NÃO entra no render 3D: é feita depois (scripts/legendas.py) */}
   </AbsoluteFill>
