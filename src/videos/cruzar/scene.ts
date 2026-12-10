@@ -667,7 +667,7 @@ const KEYS: Record<number, Key[]> = {
   16: [{ t: 42.55, pos: [-1.6, 1.75, -1.1], look: [-6.5, 1.3, -1.6], fov: 34 }, { t: 44.35, pos: [-1.8, 1.8, -1.1], look: [-7.0, 1.3, -1.6], fov: 33 }],
   17: [{ t: 44.35, pos: [-1.5, 3.2, 7.5], look: [-1.5, 0.8, -1.6], fov: 44 }, { t: 46.4, pos: [-1.5, 8.5, 10.6], look: [-1.5, 0.4, -1.6], fov: 46 }],
   18: [{ t: 46.4, pos: [19.5, 15, 9.8], look: [25, 0, 3.5], fov: 50 }, { t: 52.4, pos: [19.0, 17.5, 10.2], look: [25, 0, 3.5], fov: 48 }],
-  19: [{ t: 52.4, pos: [-0.8, 1.42, 6.4], look: [-0.3, 1.12, -1.4], fov: 37 }, { ...HERO, t: DUR }],
+  19: [{ t: 52.4, pos: [0, 1.6, 10.0], look: [0, 1.12, -1.4], fov: 42 }, { ...HERO, t: DUR }],
 };
 export const camAt = (t: number): Cam => {
   const s = shotAt(t), ks = KEYS[s.id];
@@ -676,7 +676,7 @@ export const camAt = (t: number): Cam => {
   const a = ks[i], b = ks[Math.min(i + 1, ks.length - 1)];
   const u = b.t > a.t ? (t - a.t) / (b.t - a.t) : 0;
   // movimento lento e constante; o último plano freia ao chegar no 1º quadro, o 1º sai devagar
-  const w = s.id === 19 ? 1 - (1 - clamp01(u)) ** 2 : s.id === 1 ? clamp01(u) ** 2 : lerp(clamp01(u), sm(u), 0.35);
+  const w = s.id === 19 ? 1 - (1 - clamp01(u)) ** 1.5 : s.id === 1 ? clamp01(u) ** 2 : lerp(clamp01(u), sm(u), 0.35);
   const Lr = (x: [number, number, number], y: [number, number, number]) => V(lerp(x[0], y[0], w), lerp(x[1], y[1], w), lerp(x[2], y[2], w));
   return { pos: Lr(a.pos, b.pos), look: Lr(a.look, b.look), fov: lerp(a.fov, b.fov, w), roll: lerp(a.roll ?? 0, b.roll ?? 0, w) };
 };

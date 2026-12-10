@@ -6,7 +6,9 @@ import json, subprocess, sys, os, re
 video, words_p, mix, saida = sys.argv[1:5]
 desl = float(sys.argv[5]) if len(sys.argv) > 5 else 0.0
 topo = int(sys.argv[6]) if len(sys.argv) > 6 else 1400
-W = [[w, a + desl, b + desl] for w, a, b in json.load(open(words_p))]
+W = [[w, a + desl, b + desl, i] for i, (w, a, b) in enumerate(json.load(open(words_p)))]
+# DESTAQUE="3,4,9": índices (no words.json) das palavras-chave que ficam em amarelo
+DEST = {int(x) for x in os.environ.get("DESTAQUE", "").split(",") if x.strip()}
 
 # grupos de até 4 palavras; quebra na pontuação
 grupos, cur = [], []
@@ -24,9 +26,10 @@ for i, g in enumerate(grupos):
     a = g[0][1] - 0.08
     b = grupos[i + 1][0][1] - 0.08 if i < len(grupos) - 1 else g[-1][2] + 0.6
     partes = []
-    for w, wa, wb in g:
+    for w, wa, wb, wi in g:
         t0 = int((wa - 0.06 - a) * 1000); t1 = t0 + 220
-        partes.append(f"{{\\alpha&HE0&\\t({max(0, t0)},{max(1, t1)},\\alpha&H00&)}}{w}")
+        cor = "\\c&H3CC8F5&" if wi in DEST else ""
+        partes.append(f"{{\\alpha&HE0&{cor}\\t({max(0, t0)},{max(1, t1)},\\alpha&H00&)}}{w}")
     linhas.append(f"Dialogue: 0,{ts(a)},{ts(b)},Leg,,0,0,0,,{{\\an8\\pos(540,{topo})}}" + " ".join(partes))
 
 ass = f"""[Script Info]
