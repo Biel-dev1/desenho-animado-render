@@ -1,23 +1,32 @@
 # Som do short "Eines Tages wird jemand deinen Namen…" (10/12): voz + piano emocional + vento leve na noite.
 # Regras do usuário: nada de efeito sonoro empilhado; música bem baixa sob a voz; voz limpa.
-# Uso: python3 nome_som.py  -> ../audio-final/nome-de/mix.wav (48 kHz, 30,0 s)
-import os
+# Uso: python3 nome_som.py de|pt  -> ../audio-final/nome-<lang>/mix.wav (48 kHz, 30,0 s)
+import os, sys
 import numpy as np
 from dsp import SR, ns, tt, rng, lp, hp, fades, place, write_wav, read_wav, dbg, pan, peq, shelf, colored, smooth_noise
 from instruments import m2f, pad
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.join(AQUI, "..")
-DUR, OFF = 30.0, 0.4
+LANG = sys.argv[1] if len(sys.argv) > 1 else "de"
+DUR = 30.0
+OFF = 0.4 if LANG == "de" else 0.0  # a voz PT já vem encaixada no tempo do vídeo (scripts/alinhar_voz.py)
 N = ns(DUR)
 r = rng(11)
 
 # ---------------------------------------------------------------- voz (grave e calma; só um realce de presença)
-v, _ = read_wav(os.path.join(BASE, "audio-final", "nome-de", "voz.wav"))
+v, _ = read_wav(os.path.join(BASE, "audio-final", f"nome-{LANG}", "voz.wav"))
 vv = hp(v[0], 70)
-vv = shelf(vv, 170, -2.0, "low")
-vv = peq(vv, 1500, 3.0, 0.8)
-vv = peq(vv, 3600, 2.0, 1.0)
+if LANG == "de":  # Ben Zimmer: grave encorpado, só um realce de presença
+    vv = shelf(vv, 170, -2.0, "low")
+    vv = peq(vv, 1500, 3.0, 0.8)
+    vv = peq(vv, 3600, 2.0, 1.0)
+else:  # Leandro veio muito abafado (médios -17 dB): tira grave e devolve médios/agudos
+    vv = hp(vv, 90)
+    vv = shelf(vv, 220, -4.5, "low")
+    vv = peq(vv, 1200, 6.0, 0.7)
+    vv = peq(vv, 3000, 6.0, 0.8)
+    vv = shelf(vv, 6500, 4.0, "high")
 voz = np.zeros((2, N)); place(voz, vv[: N - ns(OFF)], OFF)
 
 # ---------------------------------------------------------------- piano (aditivo, com inarmonicidade e martelo)
@@ -83,6 +92,6 @@ fx *= (vr / rms(fx[:, np.abs(fx[0]) > 1e-5])) * dbg(-30)
 mix = voz + mus + fx
 mix *= 0.9 / max(np.max(np.abs(mix)), 1e-6)
 mix = np.stack([fades(mix[0], 0.002, 0.004), fades(mix[1], 0.002, 0.004)])
-out = os.path.join(BASE, "audio-final", "nome-de", "mix.wav")
+out = os.path.join(BASE, "audio-final", f"nome-{LANG}", "mix.wav")
 write_wav(out, mix, 16)
 print(out, mix.shape[1] / SR)
