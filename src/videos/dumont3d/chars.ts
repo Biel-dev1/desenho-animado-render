@@ -19,7 +19,7 @@ export const toon = (c: string) => {
 };
 export const GRADMAP = GRAD;
 
-export type Face = "smile" | "grin" | "laugh" | "shock" | "proud" | "neutral" | "cheer" | "talk";
+export type Face = "smile" | "grin" | "laugh" | "shock" | "proud" | "neutral" | "cheer" | "talk" | "angry" | "worried" | "kiss";
 const INKC = "#241726";
 const faceCache = new Map<string, THREE.CanvasTexture>();
 /** rosto no estilo dos bonecos da Pisa: olhos ovais pretos com brilho, sobrancelha grossa, boca expressiva */
@@ -31,7 +31,7 @@ export const faceTex = (expr: Face, mustache: boolean, blink: number, mouth = 0)
   cv.width = cv.height = 512;
   const g = cv.getContext("2d")!;
   g.fillStyle = INKC; g.strokeStyle = INKC; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 17;
-  const shut = blink >= 1 || expr === "laugh" || expr === "cheer";
+  const shut = blink >= 1 || expr === "laugh" || expr === "cheer" || expr === "kiss";
   const eye = (x: number, y: number, rx: number, ry: number) => {
     if (shut) { g.beginPath(); g.moveTo(x - rx - 4, y + 6); g.quadraticCurveTo(x, y - ry * 1.0, x + rx + 4, y + 6); g.stroke(); return; }
     const ryy = blink > 0 ? ry * 0.45 : ry;
@@ -49,6 +49,8 @@ export const faceTex = (expr: Face, mustache: boolean, blink: number, mouth = 0)
   g.lineWidth = 20;
   const bro = (x1: number, y1: number, x2: number, y2: number) => { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
   if (big) { bro(152, 138, 222, 124); bro(290, 124, 360, 138); }
+  else if (expr === "angry") { g.lineWidth = 24; bro(150, 150, 228, 184); bro(284, 184, 362, 150); g.lineWidth = 20; }
+  else if (expr === "worried") { bro(152, 176, 222, 150); bro(290, 150, 360, 176); }
   else if (expr === "proud") { bro(156, 182, 222, 174); bro(290, 164, 358, 152); }
   else if (expr === "laugh" || expr === "cheer") { bro(156, 162, 222, 150); bro(290, 150, 356, 162); }
   else { bro(156, 172, 222, 166); bro(290, 166, 356, 172); }
@@ -64,6 +66,8 @@ export const faceTex = (expr: Face, mustache: boolean, blink: number, mouth = 0)
     g.fillStyle = "#e05a62"; g.beginPath(); g.ellipse(256, my + 10 + 12 * open, 20, 6 + 10 * open, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = INKC;
   } else if (expr === "proud") { g.beginPath(); g.moveTo(212, my + 2); g.quadraticCurveTo(270, my + 34, 316, my - 18); g.stroke(); }
   else if (expr === "neutral") { g.beginPath(); g.moveTo(226, my + 6); g.lineTo(288, my + 6); g.stroke(); }
+  else if (expr === "angry" || expr === "worried") { g.beginPath(); g.moveTo(206, my + 22); g.quadraticCurveTo(256, my - 18, 306, my + 22); g.stroke(); }
+  else if (expr === "kiss") { g.beginPath(); g.ellipse(256, my + 4, 16, 20, 0, 0, Math.PI * 2); g.stroke(); }
   else { g.beginPath(); g.moveTo(200, my - 10); g.quadraticCurveTo(256, expr === "grin" ? my + 64 : my + 44, 312, my - 10); g.stroke(); }
   if (mustache) {
     g.beginPath();
