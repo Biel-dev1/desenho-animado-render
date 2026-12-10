@@ -28,16 +28,16 @@ export const SHOTS: Shot[] = [
   S(1, 0, 2.3, [0.3, 1.75, 4.6], [0, 1.0, -0.2], 40, [0.1, 1.6, 3.4], [-0.2, 1.05, -0.1], 38, 5),
   S(2, 2.3, T.kerzen, [1.05, 1.5, 1.35], [-0.72, 1.3, 0], 38, [0.75, 1.45, 0.95], [-0.72, 1.32, 0], 34, 11),
   S(3, T.kerzen, T.lacht, [-0.5, 1.02, 0.75], [0.35, 0.92, -0.1], 36, [-0.42, 1.0, 0.62], [0.35, 0.95, -0.1], 33, 14),
-  S(4, T.lacht, T.denkst, [-0.05, 1.45, 1.25], [0.72, 1.28, 0], 36, [0.05, 1.43, 1.1], [0.72, 1.3, 0], 34, 13),
-  S(5, T.denkst, T.kellner, [0.05, 1.45, 1.25], [-0.72, 1.28, 0], 36, [-0.05, 1.43, 1.1], [-0.72, 1.3, 0], 33, 13),
+  S(4, T.lacht, T.denkst, [-0.3, 1.5, 0.8], [0.72, 1.3, 0], 38, [-0.25, 1.48, 0.7], [0.72, 1.32, 0], 35, 13),
+  S(5, T.denkst, T.kellner, [0.3, 1.5, 0.8], [-0.72, 1.3, 0], 38, [0.25, 1.48, 0.7], [-0.72, 1.32, 0], 35, 13),
   S(6, T.kellner, T.mustert, [-1.9, 1.65, 2.9], [0.4, 1.2, 0.3], 40, [-1.6, 1.6, 2.5], [0.45, 1.25, 0.4], 38, 7),
-  S(7, T.mustert, T.schon, [0.05, 1.85, 1.6], [0.72, 1.35, 0], 38, [0.05, 1.85, 1.55], [0.72, 1.35, 0], 38, 10),
+  S(7, T.mustert, T.schon, [-0.45, 1.85, 1.5], [0.72, 1.3, 0], 38, [-0.45, 1.85, 1.45], [0.72, 1.3, 0], 38, 10),
   S(8, T.schon, T.dich, [0.0, 1.4, -1.25], [0.55, 1.6, 0.88], 36, [0.02, 1.4, -1.1], [0.55, 1.62, 0.88], 33, 12),
   S(9, T.dich, T.schreibt, [2.1, 1.75, 1.7], [-0.4, 1.2, 0.2], 40, [2.0, 1.72, 1.55], [-0.5, 1.2, 0.15], 38, 7),
   S(10, T.schreibt, T.schaust, [0, 0, 0], [0, 0, 0], 30, [0, 0, 0], [0, 0, 0], 28, 15),                 // segue o bloquinho
   S(11, T.schaust, T.steckt, [-0.05, 1.55, 1.35], [-0.6, 1.15, 0], 36, [-0.1, 1.52, 1.15], [-0.62, 1.15, 0], 34, 11),
   S(12, T.steckt, T.ploetzlich, [0, 0, 0], [0, 0, 0], 34, [0, 0, 0], [0, 0, 0], 32, 13),              // segue o papel
-  S(13, T.ploetzlich, T.bauch, [-0.1, 1.2, 1.3], [0.72, 1.05, 0], 38, [0.0, 1.2, 1.15], [0.72, 1.08, 0], 35, 11),
+  S(13, T.ploetzlich, T.bauch, [-0.35, 1.25, 0.8], [0.72, 1.08, 0], 40, [-0.3, 1.25, 0.7], [0.72, 1.1, 0], 37, 11),
   S(14, T.bauch, T.verschw, [0.9, 1.7, 3.9], [-0.3, 1.1, -0.4], 42, [0.6, 1.65, 3.6], [-1.0, 1.1, -0.6], 42, 6),
   S(15, T.verschw, T.fuenf, [0.95, 1.75, 1.25], [-3.8, 1.2, -1.4], 40, [0.9, 1.75, 1.2], [-4.6, 1.2, -1.8], 40, 9),
   S(16, T.fuenf, T.essen, [-4.0, 2.3, -2.2], [-4.0, 2.4, -3.45], 40, [-4.0, 2.32, -2.45], [-4.0, 2.4, -3.45], 38, 10),
@@ -45,7 +45,7 @@ export const SHOTS: Shot[] = [
   S(18, T.sorgen, T.halbe, [2.6, 1.9, 3.9], [-1.6, 1.0, -0.6], 42, [2.2, 1.85, 3.6], [-3.0, 1.0, -1.2], 42, 5),
   S(19, T.halbe, T.frau, [-4.35, 1.6, 0.35], [-5.3, 1.3, -1.9], 40, [-4.45, 1.58, 0.1], [-5.35, 1.3, -1.9], 37, 9),
   S(20, T.frau, 32.2, [-4.1, 1.55, 0.2], [-5.55, 1.3, -2.0], 40, [-4.2, 1.55, 0.0], [-5.55, 1.3, -2.0], 38, 10),
-  S(21, 32.2, T.siehst, [-4.2, 1.58, 0.0], [-5.0, 1.4, -1.65], 38, [-5.7, 1.72, -1.95], [4.0, 1.35, -1.5], 32, 4),
+  S(21, 32.2, T.siehst, [-4.2, 1.58, 0.0], [-5.0, 1.4, -1.65], 38, [-5.8, 1.75, -2.5], [4.0, 1.35, -1.5], 32, 4),
   S(22, T.siehst, T.kuessen, [-4.4, 1.6, -1.6], [5.0, 1.45, -1.45], 30, [1.2, 1.55, -1.55], [5.0, 1.5, -1.45], 30, 8),
   S(23, T.kuessen, T.ehering, [-3.75, 1.6, -1.55], [-5.0, 1.52, -1.6], 34, [-3.95, 1.58, -1.58], [-5.0, 1.52, -1.6], 30, 13),
   S(24, T.ehering, T.was, [0, 0, 0], [0, 0, 0], 30, [0, 0, 0], [0, 0, 0], 26, 16),                     // segue a aliança
@@ -307,8 +307,8 @@ export class DinnerWorld {
     this.husb = new Char(LOOK_HUSB); this.wife = new Char(LOOK_WIFE); this.waiter = new Char(LOOK_WAIT); this.lady = new Char(LOOK_LADY);
     R.add(this.husb.root, this.wife.root, this.waiter.root, this.lady.root);
     // esposa: cabelo solto até o ombro + brincos dourados + aliança na mão esquerda
-    const hairBack = mesh(new THREE.CapsuleGeometry(0.27, 0.12, 6, 20), toon("#6b4226"), V(0, -0.1, -0.08), { cast: true });
-    hairBack.scale.set(1.17, 1, 0.82); this.wife.head.add(hairBack); hairBack.scale.x = 1.05;
+    const hairBack = mesh(new THREE.CapsuleGeometry(0.27, 0.12, 6, 20), toon("#6b4226"), V(0, -0.1, -0.13), { cast: true });
+    hairBack.scale.set(1.17, 1, 0.7); this.wife.head.add(hairBack); hairBack.scale.x = 1.05;
     const gold = glow("#f0c060", 1.3);
     for (const s of [-1, 1]) this.wife.head.add(mesh(new THREE.SphereGeometry(0.03, 10, 8), gold, V(s * 0.3, -0.12, 0.05), { noink: true }));
     this.ring = mesh(new THREE.TorusGeometry(0.03, 0.011, 8, 20), glow("#f6c850", 1.6), V(0, -0.03, 0.02), { noink: true });
@@ -426,7 +426,7 @@ export class DinnerWorld {
         hPose = { ...hBase, walk: hWalk, face: "worried", nod: 0.04 };
       } else if (t < T.drehst) {
         // na porta do banheiro, de frente pra porta (-x): celular, olha o relógio
-        hSit = false; hp = V(-5.0, 0, -1.65); hry = -Math.PI / 2 + 0.55;
+        hSit = false; hp = V(-5.0, 0, -1.65); hry = -Math.PI / 2 + 0.95;
         const look = t > 29.4 && t < 30.2 ? 1 : 0;
         hPose = { ...hBase, face: t > T.niemand ? "shock" : "worried", fwdR: 1.05, elbowR: 1.7, nod: look ? -0.25 : 0.28, tilt: look ? 0 : 0.05 };
         if (t > T.frau + 0.6) hPose = { ...hPose, fwdR: 0.2, elbowR: 0.3, nod: 0 };
@@ -435,7 +435,7 @@ export class DinnerWorld {
         // vira (32,92 -> 33,6) e vê
         hSit = false; hp = V(-5.0, 0, -1.65);
         const u = k(t, T.drehst, T.drehst + 0.75);
-        hry = lerp(-Math.PI / 2 + 0.55, -Math.PI * 1.5, u);
+        hry = lerp(-Math.PI / 2 + 0.95, -Math.PI * 1.5, u);
         const shock = t > T.kuessen - 0.1 ? 1 : 0;
         hPose = { ...hBase, blink: shock ? 0 : blinkAt(t, 2), face: t < T.siehst ? "neutral" : t < T.was ? "shock" : "angry", fwdL: 0.15, fwdR: 0.15, armL: 0.25, armR: 0.25, elbowL: 0.4, elbowR: 0.4, lean: shock ? 0.05 : 0, nod: t > T.was ? 0.1 : 0 };
       }
@@ -563,13 +563,13 @@ export class DinnerWorld {
     let fov = lerp(s.f0, s.f1, w);
     if (s.id === 10) { look = padW.clone(); pos = padW.clone().add(V(-0.55 + w * 0.1, 0.32, 0.35 - w * 0.05)); }
     if (s.id === 12) { look = V(0.92, 0.66, 0.3); pos = V(1.65 - w * 0.08, 1.15, 1.15 - w * 0.06); }
-    if (s.id === 24) { look = ringW.clone(); pos = ringW.clone().add(V(-0.62 + w * 0.1, 0.08, 0.3 - w * 0.04)); }
+    if (s.id === 24) { look = ringW.clone(); pos = ringW.clone().add(V(-0.95 + w * 0.12, 0.1, 0.05)); fov = lerp(24, 20, w); }
     if (s.id === 21) {
       // gira devagar em volta dele até ficar atrás, olhando pra cozinha
       const q = sm((t - 32.35) / 1.55);
-      const a = lerp(Math.atan2(1.65, 0.8), Math.atan2(-0.3, -0.7) + Math.PI * 2, q);
-      const r = lerp(1.83, 0.78, q);
-      pos = V(Math.max(-5.75, -5.0 + Math.cos(a) * r), lerp(1.58, 1.72, q), -1.65 + Math.sin(a) * r);
+      const a = lerp(Math.atan2(1.65, 0.8), Math.atan2(-0.85, -0.8) + Math.PI * 2, q);
+      const r = lerp(1.83, 1.17, q);
+      pos = V(Math.max(-5.8, -5.0 + Math.cos(a) * r), lerp(1.58, 1.72, q), -1.65 + Math.sin(a) * r);
       look = V(-5.0, 1.45, -1.62).lerp(V(5.0, 1.4, -1.5), sm((t - 33.1) / 0.9));
       fov = lerp(38, 30, sm((t - 33.1) / 0.9));
     }
