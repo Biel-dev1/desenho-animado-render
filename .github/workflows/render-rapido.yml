@@ -32,7 +32,13 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
-      - run: npm ci --no-audit --no-fund
+      - id: nm
+        uses: actions/cache@v4
+        with:
+          path: node_modules
+          key: nm-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-v1
+      - if: steps.nm.outputs.cache-hit != 'true'
+        run: npm ci --no-audit --no-fund
       - id: m
         env:
           COMP: ${{ inputs.comp }}
@@ -45,8 +51,10 @@ jobs:
             INI=0; FIM=$((TOTAL-1)); fi
           node -e '
             const [ini,fim,p]=[+process.argv[1],+process.argv[2],Math.min(20,Math.max(1,+process.argv[3]))];
-            const n=fim-ini+1, tam=Math.ceil(n/p), out=[];
-            for(let i=0,a=ini;a<=fim;i++,a+=tam) out.push({i:String(i).padStart(2,"0"),f:a+"-"+Math.min(fim,a+tam-1)});
+            const n=fim-ini+1, S=Math.min(n,p*3), tam=Math.ceil(n/S), fat=[];
+            for(let a=ini;a<=fim;a+=tam) fat.push(a+"-"+Math.min(fim,a+tam-1));
+            const M=Math.min(p,fat.length), out=[];
+            for(let k=0;k<M;k++){ const l=[]; for(let j=k;j<fat.length;j+=M) l.push(String(j).padStart(5,"0")+":"+fat[j]); out.push({i:String(k).padStart(2,"0"),f:l.join(",")}); }
             console.log("matriz="+JSON.stringify(out));' "$INI" "$FIM" "$PARTES" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
 
@@ -77,13 +85,16 @@ jobs:
           EXTRA: ${{ inputs.extra }}
         run: |
           mkdir -p out
-          npx remotion render src/index.ts "$COMP" out/parte_${{ matrix.parte.i }}.mp4 \
-            --frames=${{ matrix.parte.f }} --codec h264 --crf 16 --gl=swangle \
-            --concurrency=100% --timeout=600000 --muted $EXTRA
+          npx remotion bundle src/index.ts --out-dir=bundle >/dev/null 2>&1 && SRC=bundle || SRC=src/index.ts
+          for fx in $(echo "${{ matrix.parte.f }}" | tr ',' ' '); do
+            npx remotion render $SRC "$COMP" out/parte_${fx%%:*}.mp4 \
+              --frames=${fx#*:} --codec h264 --crf 16 --gl=swangle \
+              --concurrency=100% --timeout=600000 --muted $EXTRA
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: parte_${{ matrix.parte.i }}
-          path: out/parte_${{ matrix.parte.i }}.mp4
+          path: out/parte_*.mp4
           retention-days: 1
 
   juntar:
