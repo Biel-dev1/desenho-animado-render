@@ -37,7 +37,7 @@ export const SHOTS: Shot[] = [
   S(10, T.schreibt, T.schaust, [0, 0, 0], [0, 0, 0], 30, [0, 0, 0], [0, 0, 0], 28, 15),                 // segue o bloquinho
   S(11, T.schaust, T.steckt, [-0.05, 1.55, 1.35], [-0.6, 1.15, 0], 36, [-0.1, 1.52, 1.15], [-0.62, 1.15, 0], 34, 11),
   S(12, T.steckt, T.ploetzlich, [0, 0, 0], [0, 0, 0], 34, [0, 0, 0], [0, 0, 0], 32, 13),              // segue o papel
-  S(13, T.ploetzlich, T.bauch, [-0.35, 1.25, 0.8], [0.72, 1.08, 0], 40, [-0.3, 1.25, 0.7], [0.72, 1.1, 0], 37, 11),
+  S(13, T.ploetzlich, T.bauch, [-0.12, 1.08, 0.42], [0.72, 1.1, 0], 46, [-0.08, 1.08, 0.38], [0.72, 1.12, 0], 42, 11),
   S(14, T.bauch, T.verschw, [0.9, 1.7, 3.9], [-0.3, 1.1, -0.4], 42, [0.6, 1.65, 3.6], [-1.0, 1.1, -0.6], 42, 6),
   S(15, T.verschw, T.fuenf, [0.95, 1.75, 1.25], [-3.8, 1.2, -1.4], 40, [0.9, 1.75, 1.2], [-4.6, 1.2, -1.8], 40, 9),
   S(16, T.fuenf, T.essen, [-4.0, 2.3, -2.2], [-4.0, 2.4, -3.45], 40, [-4.0, 2.32, -2.45], [-4.0, 2.4, -3.45], 38, 10),
@@ -554,7 +554,7 @@ export class DinnerWorld {
     this.ringGlint.quaternion.copy(cam.quaternion);
     const g = t >= T.ehering && t < T.was ? 0.6 + 0.6 * Math.max(0, Math.sin((t - T.ehering) * 3.2)) : t >= T.siehst ? 0.25 : 0;
     this.ringGlint.visible = g > 0 && W.root.visible;
-    this.ringGlint.scale.setScalar(0.4 + g * 0.8);
+    this.ringGlint.scale.setScalar((0.4 + g * 0.8) * (s.id === 24 ? 2.2 : 1));
 
     // ---------- câmera
     const u = (t - s.a) / Math.max(0.01, s.b - s.a);
@@ -563,7 +563,7 @@ export class DinnerWorld {
     let fov = lerp(s.f0, s.f1, w);
     if (s.id === 10) { look = padW.clone(); pos = padW.clone().add(V(-0.55 + w * 0.1, 0.32, 0.35 - w * 0.05)); }
     if (s.id === 12) { look = V(0.92, 0.66, 0.3); pos = V(1.65 - w * 0.08, 1.15, 1.15 - w * 0.06); }
-    if (s.id === 24) { look = ringW.clone(); pos = ringW.clone().add(V(-0.95 + w * 0.12, 0.1, 0.05)); fov = lerp(24, 20, w); }
+    if (s.id === 24) { look = V(5.0, 1.62, -1.48); pos = V(3.55 + w * 0.25, 1.72, -1.4); fov = 26; }
     if (s.id === 21) {
       // gira devagar em volta dele até ficar atrás, olhando pra cozinha
       const q = sm((t - 32.35) / 1.55);
