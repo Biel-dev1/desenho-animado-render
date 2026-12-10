@@ -322,7 +322,7 @@ export class CrossWorld {
       bus.add(mesh(box(0.42, 0.1, 0.44), seatC, V(x, 0.45, z), { cast: true }));
       bus.add(mesh(box(0.1, 0.62, 0.44), seatC, V(x - 0.24, 0.76, z), { cast: true }));
     }
-    for (let x = -4.5; x <= 4.5; x += 3) bus.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.35, 8), pole, V(x, 1.17, 0.05), { cast: true }));
+    for (const x of [-5.5, 3.0]) bus.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 2.35, 8), pole, V(x, 1.17, 0.05), { cast: true }));
     bus.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 12, 8).rotateZ(Math.PI / 2), pole, V(0, 1.95, 0.05)));
     bus.position.set(PB, 0, 0); R.add(bus);
     // lá fora: prédios, árvores e postes passando (o grupo anda pra -x)
@@ -534,7 +534,7 @@ export class CrossWorld {
       n.pose({ t: t + 1, fwdR: 0.35, elbowR: 1.2, fwdL: 0.35, elbowL: 1.2, face: glance > 0.5 ? "smile" : "neutral", blink: blink(3), tilt: 0.08 * glance });
       sit(n, 0.5); n.head.rotation.y = 0.75 * glance;
       // gente em pé no corredor, lá atrás
-      const st = [[PB + 2.2, 0.1, -Math.PI / 2], [PB + 3.3, 0.0, -Math.PI / 2 - 0.4], [PB - 4.2, 0.05, Math.PI / 2]];
+      const st = [[PB + 2.2, 0.1, -Math.PI / 2], [PB + 3.3, 0.0, -Math.PI / 2 - 0.4], [PB + 4.2, 0.05, -Math.PI / 2]];
       st.forEach(([x, z, ry], j) => { const ch = stand(x, z, ry, j + 3, 0); if (ch) ch.pose({ t: t + j, fwdR: 2.6, elbowR: 0.3, face: "neutral", blink: blink(j + 30) }); });
     }
     // ---------------- 9: alguém pede informação; ele responde olhando o celular
@@ -656,7 +656,7 @@ const KEYS: Record<number, Key[]> = {
   5: [{ t: 10.9, pos: [-18.7, 1.5, 3.3], look: [-19.7, 1.3, -0.4], fov: 34 }, { t: 13.4, pos: [-18.9, 1.5, 2.8], look: [-19.7, 1.3, -0.4], fov: 32 }],
   6: [{ t: 13.4, pos: [-11.7, 1.45, -1.35], look: [-7.5, 1.25, -1.42], fov: 36 }, { t: 15.45, pos: [-9.7, 1.45, -1.35], look: [-5.4, 1.25, -1.42], fov: 36 }],
   7: [{ t: 15.45, pos: [-13.8, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 34 }, { t: 17.55, pos: [-13.4, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 33 }],
-  8: [{ t: 17.55, pos: [PB - 2.7, 2.0, 0.55], look: [PB - 0.1, 1.15, -0.65], fov: 40 }, { t: 20.65, pos: [PB - 2.5, 1.98, 0.5], look: [PB - 0.1, 1.15, -0.65], fov: 38 }],
+  8: [{ t: 17.55, pos: [PB - 4.3, 2.1, 0.5], look: [PB - 0.1, 1.15, -0.65], fov: 46 }, { t: 20.65, pos: [PB - 3.9, 2.06, 0.45], look: [PB - 0.1, 1.15, -0.65], fov: 44 }],
   9: [{ t: 20.65, pos: [-34.4, 1.5, 3.4], look: [-34.5, 1.2, -1.6], fov: 36 }, { t: 25.35, pos: [-34.5, 1.5, 2.9], look: [-34.5, 1.2, -1.6], fov: 34 }],
   10: [{ t: 25.35, pos: [13.6, 1.6, 1.9], look: [11.2, 1.15, -3.7], fov: 44 }, { t: 28.5, pos: [13.5, 1.6, 1.6], look: [11.5, 1.15, -3.4], fov: 43 }],
   11: [{ t: 28.5, pos: [PS + 1.5, 3.2, 10.5], look: [PS, 2.4, 0], fov: 42 }, { t: 31.45, pos: [PS + 1.0, 3.0, 9.6], look: [PS + 0.2, 2.6, 0], fov: 40 }],
