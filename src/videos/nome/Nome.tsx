@@ -9,7 +9,7 @@ import { BlendFunction, BloomEffect, EffectComposer, EffectPass, RenderPass, Ton
 import { InkPass, noInkFallback } from "../pisa/ink";
 import { LensBlur } from "../pisa/lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "../pisa/grade";
-import { NameWorld, focusAt, blurAt, shotAt, TOTAL, FPS, VOICE_OFFSET } from "./scene";
+import { NameWorld, focusAt, blurAt, TOTAL, FPS, VOICE_OFFSET } from "./scene";
 import { WORDS } from "./words";
 
 export const NOME_FRAMES = TOTAL;
@@ -57,7 +57,7 @@ const Inner: React.FC = () => {
   const fp = focusAt(t, world);
   fx.lens.focus = Math.max(0.3, fp.sub(cam.position).dot(fwd));
   fx.lens.cInf = blurAt(t);
-  gradeFor(fx.grade, shotAt(t).light === "dusk" ? "golden" : "day");
+  gradeFor(fx.grade, "day");
   return <primitive object={world.root} dispose={null} />;
 };
 
