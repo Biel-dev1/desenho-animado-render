@@ -157,9 +157,9 @@ const STREET_MID: Lane[] = ([
   { x: 14, z: -0.75, ax: "x", dir: -1, v: 1.15 }, { x: -30, z: -2.2, ax: "x", dir: 1, v: 1.0 },
 ] as Lane[]).map((l) => ({ ...l, lo: -32, hi: 32 }));
 const METRO: Lane[] = [
-  { x: PM - 6, z: -1.7, ax: "x", dir: 1, v: 1.3 }, { x: PM + 4, z: -1.3, ax: "x", dir: -1, v: 1.25 }, { x: PM - 12, z: -0.6, ax: "x", dir: 1, v: 1.4 },
-  { x: PM + 9, z: 1.4, ax: "x", dir: -1, v: 1.3 }, { x: PM - 2.5, z: 2.4, ax: "x", dir: 1, v: 1.35 }, { x: PM + 14, z: -2.1, ax: "x", dir: -1, v: 1.2 },
-  { x: PM + 2.5, z: 1.9, ax: "x", dir: -1, v: 1.45 }, { x: PM - 9, z: 0.9, ax: "x", dir: 1, v: 1.25 },
+  { x: PM - 3.2, z: -1.7, ax: "x", dir: 1, v: 1.3 }, { x: PM + 2.8, z: -1.3, ax: "x", dir: -1, v: 1.25 }, { x: PM - 1.6, z: -0.6, ax: "x", dir: 1, v: 1.4 },
+  { x: PM + 2.2, z: 1.4, ax: "x", dir: -1, v: 1.3 }, { x: PM - 2.6, z: 2.6, ax: "x", dir: 1, v: 1.35 }, { x: PM + 0.5, z: -2.2, ax: "x", dir: -1, v: 1.2 },
+  { x: PM + 3.6, z: 2.0, ax: "x", dir: -1, v: 1.45 }, { x: PM - 0.6, z: 3.2, ax: "x", dir: 1, v: 1.25 },
 ];
 const CROSS: Lane[] = [
   { x: 24.3, z: -1.0, ax: "z", dir: 1, v: 1.2 }, { x: 25.7, z: 9.4, ax: "z", dir: -1, v: 1.1 }, { x: 24.9, z: 0.2, ax: "z", dir: 1, v: 1.0 },
@@ -289,14 +289,14 @@ export class CrossWorld {
 
     // ============ METRÔ (x + 1000) ============
     const tile = canvasTex(256, 256, (g) => { g.fillStyle = "#cfd4d2"; g.fillRect(0, 0, 256, 256); g.strokeStyle = "rgba(90,100,100,.35)"; g.lineWidth = 3; for (let k = 0; k <= 256; k += 32) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 256); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(256, k); g.stroke(); } }, [20, 2]);
-    R.add(mesh(new THREE.PlaneGeometry(80, 10).rotateX(-Math.PI / 2), toon("#8e8a84"), V(PM, 0, 1.5)));
+    R.add(mesh(new THREE.PlaneGeometry(80, 16).rotateX(-Math.PI / 2), toon("#8e8a84"), V(PM, 0, 5)));
     R.add(mesh(box(80, 0.06, 0.35), toon("#d8b840"), V(PM, 0.03, -2.85)));                  // faixa amarela da borda
     R.add(mesh(box(80, 1.2, 0.2), toon("#6a6660"), V(PM, -0.6, -3.1)));
     R.add(mesh(new THREE.PlaneGeometry(80, 4).rotateX(-Math.PI / 2), toon("#3a3632"), V(PM, -1.2, -5.0)));
     R.add(mesh(new THREE.PlaneGeometry(80, 6), toonTex(tile), V(PM, 1.8, -7.0)));
     R.add(mesh(box(80, 1.0, 0.1), toon("#3a6a8a"), V(PM, 2.3, -6.95)));
-    R.add(mesh(new THREE.PlaneGeometry(80, 6), toonTex(tile), V(PM, 1.8, 6.5).setY(1.8)).rotateY(Math.PI));
-    R.add(mesh(new THREE.PlaneGeometry(80, 14).rotateX(Math.PI / 2), toon("#5a5c60"), V(PM, 4.6, 0)));
+    R.add(mesh(new THREE.PlaneGeometry(80, 6), toonTex(tile), V(PM, 1.8, 13)).rotateY(Math.PI));
+    R.add(mesh(new THREE.PlaneGeometry(80, 22).rotateX(Math.PI / 2), toon("#5a5c60"), V(PM, 4.6, 3)));
     for (let x = -36; x <= 36; x += 6) {
       R.add(mesh(box(0.5, 4.6, 0.5), toon("#8a8e94"), V(PM + x, 2.3, -1.2), { cast: true }));
       R.add(mesh(box(2.4, 0.08, 0.3), new THREE.MeshBasicMaterial({ color: new THREE.Color("#f4f8ff").multiplyScalar(1.4) }), V(PM + x + 3, 4.52, 1.0), { noink: true }));
@@ -405,7 +405,7 @@ export class CrossWorld {
     skyMat.uniforms.sunK.value = warm ? 1 : 0;
     const P: Record<Light, { hc: string; hg: string; hi: number; sc: string; si: number }> = {
       cold: { hc: "#dfe6f0", hg: "#8a8c90", hi: 1.25, sc: "#eef2f8", si: 1.15 },
-      golden: { hc: "#ffd9b8", hg: "#6a5068", hi: 0.95, sc: "#ffb36b", si: 2.1 },
+      golden: { hc: "#ffdcc0", hg: "#7a6078", hi: 1.3, sc: "#ffb36b", si: 2.4 },
       bus: { hc: "#ffe2c4", hg: "#5a4a50", hi: 1.0, sc: "#ffb070", si: 2.0 },
       metro: { hc: "#e4eef4", hg: "#6a6c70", hi: 1.3, sc: "#f2f6ff", si: 0.9 },
       mall: { hc: "#fff4e6", hg: "#a09a90", hi: 1.35, sc: "#fff2de", si: 0.9 },
@@ -480,7 +480,7 @@ export class CrossWorld {
       const tb = t - s.a;
       H.root.visible = true; H.root.position.set(PM + 0.2, 0, 0.5); H.root.rotation.y = 0.25;
       H.pose({ t, fwdR: 0.95, elbowR: 1.45, armR: 0.08, nod: 0.4, face: "neutral", blink: blink(1) });
-      S.root.visible = true; S.root.position.set(PM - 4.2, 0, -2.2); S.root.rotation.y = 0.6;
+      S.root.visible = true; S.root.position.set(PM - 1.3, 0, -2.4); S.root.rotation.y = 0.5;
       S.pose({ t: t + 2, face: "neutral", blink: blink(2) });
       lanes(METRO, tb, 1, 0);
       this.train.position.x = PM + 70 - 32 * tb;
@@ -496,11 +496,11 @@ export class CrossWorld {
     }
     // ---------------- 5: ponto de ônibus
     if (id === 5) {
-      H.root.visible = true; H.root.position.set(-19.6, 0.12, -0.35); H.root.rotation.y = 0.35;
+      H.root.visible = true; H.root.position.set(-19.6, 0.12, -0.35); H.root.rotation.y = -1.0;
       H.pose({ t, fwdR: 0.95, elbowR: 1.45, armR: 0.08, nod: 0.42, face: "neutral", blink: blink(1) });
-      S.root.visible = true; S.root.position.set(-22.9, 0.12, -2.1); S.root.rotation.y = 0.2;
+      S.root.visible = true; S.root.position.set(-20.5, 0.12, -2.9); S.root.rotation.y = 0.2;
       S.pose({ t: t + 2, face: "neutral", blink: blink(2), tilt: 0.05 });
-      stand(-21.0, -1.3, 0.1, 1); stand(-18.3, -0.9, -0.2, 2);
+      stand(-21.3, -1.0, 0.1, 1); stand(-18.2, -1.1, -0.2, 2);
       lanes(STREET, t, 1);
     }
     // ---------------- 6: ombros que se esbarram (encontro em x = -8 aos 14,35 s)
@@ -650,23 +650,23 @@ type Key = { t: number; pos: [number, number, number]; look: [number, number, nu
 const HERO: Key = { t: 0, pos: [0, 1.32, 5.0], look: [0, 1.12, -1.4], fov: 33 };
 const KEYS: Record<number, Key[]> = {
   1: [HERO, { t: 5.05, pos: [0.35, 1.3, 4.3], look: [0.3, 1.12, -1.4], fov: 32 }],
-  2: [{ t: 5.05, pos: [3.6, 1.55, -1.25], look: [1.6, 1.4, -1.75], fov: 30 }, { t: 6.6, pos: [3.7, 1.55, -1.2], look: [2.0, 1.4, -1.75], fov: 29 }],
-  3: [{ t: 6.6, pos: [PM + 0.6, 1.65, 5.6], look: [PM, 1.25, 0], fov: 42 }, { t: 8.4, pos: [PM + 0.4, 1.6, 5.0], look: [PM, 1.25, 0], fov: 40 }],
+  2: [{ t: 5.05, pos: [4.7, 1.62, -0.85], look: [1.7, 1.3, -1.75], fov: 32 }, { t: 6.6, pos: [4.8, 1.62, -0.8], look: [2.1, 1.3, -1.75], fov: 31 }],
+  3: [{ t: 6.6, pos: [PM + 0.6, 1.8, 9.2], look: [PM, 1.2, 0], fov: 44 }, { t: 8.4, pos: [PM + 0.4, 1.78, 8.6], look: [PM, 1.2, 0], fov: 43 }],
   4: [{ t: 8.4, pos: [29, 11, 9], look: [25, 0, 3.5], fov: 42 }, { t: 10.9, pos: [28.4, 10.6, 8.6], look: [25, 0, 3.8], fov: 40 }],
   5: [{ t: 10.9, pos: [-18.7, 1.5, 3.3], look: [-19.7, 1.3, -0.4], fov: 34 }, { t: 13.4, pos: [-18.9, 1.5, 2.8], look: [-19.7, 1.3, -0.4], fov: 32 }],
-  6: [{ t: 13.4, pos: [-8.0, 1.32, 1.4], look: [-8.0, 1.25, -1.5], fov: 30 }, { t: 15.45, pos: [-7.8, 1.32, 1.25], look: [-7.8, 1.25, -1.5], fov: 29 }],
+  6: [{ t: 13.4, pos: [-8.0, 1.3, 2.5], look: [-8.0, 1.2, -1.45], fov: 40 }, { t: 15.45, pos: [-7.8, 1.3, 2.3], look: [-7.8, 1.2, -1.45], fov: 39 }],
   7: [{ t: 15.45, pos: [-13.8, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 34 }, { t: 17.55, pos: [-13.4, 1.55, -1.45], look: [-6, 1.45, -1.6], fov: 33 }],
-  8: [{ t: 17.55, pos: [PB + 1.3, 1.45, 0.3], look: [PB - 0.3, 1.12, -0.55], fov: 40 }, { t: 20.65, pos: [PB + 1.15, 1.45, 0.25], look: [PB - 0.3, 1.12, -0.55], fov: 38 }],
-  9: [{ t: 20.65, pos: [-34.4, 1.45, 2.4], look: [-34.5, 1.25, -1.6], fov: 32 }, { t: 25.35, pos: [-34.5, 1.45, 1.9], look: [-34.5, 1.25, -1.6], fov: 30 }],
-  10: [{ t: 25.35, pos: [14.2, 1.55, 0.2], look: [11.9, 1.2, -4.2], fov: 36 }, { t: 28.5, pos: [14.0, 1.55, -0.1], look: [12.2, 1.2, -3.6], fov: 36 }],
+  8: [{ t: 17.55, pos: [PB + 0.95, 1.58, 0.95], look: [PB - 0.35, 1.1, -0.7], fov: 48 }, { t: 20.65, pos: [PB + 0.85, 1.56, 0.92], look: [PB - 0.35, 1.1, -0.7], fov: 46 }],
+  9: [{ t: 20.65, pos: [-34.4, 1.5, 3.4], look: [-34.5, 1.2, -1.6], fov: 36 }, { t: 25.35, pos: [-34.5, 1.5, 2.9], look: [-34.5, 1.2, -1.6], fov: 34 }],
+  10: [{ t: 25.35, pos: [13.6, 1.6, 1.9], look: [11.2, 1.15, -3.7], fov: 44 }, { t: 28.5, pos: [13.5, 1.6, 1.6], look: [11.5, 1.15, -3.4], fov: 43 }],
   11: [{ t: 28.5, pos: [PS + 1.5, 3.2, 10.5], look: [PS, 2.4, 0], fov: 42 }, { t: 31.45, pos: [PS + 1.0, 3.0, 9.6], look: [PS + 0.2, 2.6, 0], fov: 40 }],
-  12: [{ t: 31.45, pos: [PS + 2.3, 4.6, 2.2], look: [PS, 4.05, 0.1], fov: 32 }, { t: 34.25, pos: [PS + 2.2, 4.6, 2.0], look: [PS + 0.2, 4.1, 0.1], fov: 30 }],
-  13: [{ t: 34.25, pos: [-3.9, 1.58, -1.35], look: [-2.3, 1.48, -1.75], fov: 26 }, { t: 36.75, pos: [-4.5, 1.56, -1.4], look: [-3.4, 1.48, -1.75], fov: 25 }],
-  14: [{ t: 36.75, pos: [5.6, 1.56, -1.55], look: [6.2, 1.48, -3.0], fov: 25 }, { t: 38.25, pos: [5.65, 1.56, -1.7], look: [6.2, 1.48, -3.0], fov: 24 }],
-  15: [{ t: 38.25, pos: [-4.4, 1.55, -0.3], look: [-4.3, 1.4, -2.0], fov: 30 }, { t: 42.55, pos: [-6.4, 1.55, -0.5], look: [-6.2, 1.42, -2.0], fov: 27 }],
-  16: [{ t: 42.55, pos: [-2.4, 1.7, -1.3], look: [-6.5, 1.35, -1.6], fov: 32 }, { t: 44.35, pos: [-2.6, 1.75, -1.3], look: [-7.0, 1.35, -1.6], fov: 31 }],
-  17: [{ t: 44.35, pos: [-1.5, 3.2, 7.5], look: [-1.5, 0.8, -1.6], fov: 44 }, { t: 46.4, pos: [-1.5, 7.5, 13.5], look: [-1.5, 0.4, -1.6], fov: 44 }],
-  18: [{ t: 46.4, pos: [17, 15, 17], look: [25, 0, 3], fov: 46 }, { t: 52.4, pos: [18.5, 17, 19], look: [25, 0, 3], fov: 44 }],
+  12: [{ t: 31.45, pos: [PS - 2.5, 3.85, 2.1], look: [PS, 3.95, -0.1], fov: 36 }, { t: 34.25, pos: [PS - 2.4, 3.85, 1.95], look: [PS + 0.2, 4.0, -0.1], fov: 34 }],
+  13: [{ t: 34.25, pos: [-4.7, 1.6, -0.6], look: [-2.4, 1.42, -1.75], fov: 30 }, { t: 36.75, pos: [-5.3, 1.58, -0.65], look: [-3.4, 1.42, -1.75], fov: 29 }],
+  14: [{ t: 36.75, pos: [5.2, 1.6, -0.75], look: [6.2, 1.42, -3.0], fov: 30 }, { t: 38.25, pos: [5.3, 1.6, -0.9], look: [6.2, 1.42, -3.0], fov: 29 }],
+  15: [{ t: 38.25, pos: [-4.6, 1.6, 0.6], look: [-4.3, 1.35, -2.0], fov: 32 }, { t: 42.55, pos: [-6.6, 1.6, 0.4], look: [-6.2, 1.38, -2.0], fov: 30 }],
+  16: [{ t: 42.55, pos: [-1.6, 1.75, -1.1], look: [-6.5, 1.3, -1.6], fov: 34 }, { t: 44.35, pos: [-1.8, 1.8, -1.1], look: [-7.0, 1.3, -1.6], fov: 33 }],
+  17: [{ t: 44.35, pos: [-1.5, 3.2, 7.5], look: [-1.5, 0.8, -1.6], fov: 44 }, { t: 46.4, pos: [-1.5, 8.5, 10.6], look: [-1.5, 0.4, -1.6], fov: 46 }],
+  18: [{ t: 46.4, pos: [19.5, 15, 9.8], look: [25, 0, 3.5], fov: 50 }, { t: 52.4, pos: [19.0, 17.5, 10.2], look: [25, 0, 3.5], fov: 48 }],
   19: [{ t: 52.4, pos: [-0.8, 1.42, 6.4], look: [-0.3, 1.12, -1.4], fov: 37 }, { ...HERO, t: DUR }],
 };
 export const camAt = (t: number): Cam => {
