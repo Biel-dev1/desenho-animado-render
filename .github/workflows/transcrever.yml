@@ -1,0 +1,30 @@
+name: Transcrever voz (tempo por palavra)
+on:
+  workflow_dispatch:
+    inputs:
+      arquivos: { description: "wav(s) separados por espaco, ex.: audio-final/x/voz.wav", required: true }
+      lingua: { description: "de, pt...", required: true, default: "de" }
+jobs:
+  whisper:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper==1.1.1
+      - env: { ARQ: "${{ inputs.arquivos }}", LING: "${{ inputs.lingua }}" }
+        run: |
+          mkdir -p saida
+          python - <<'PY'
+          import os, json
+          from faster_whisper import WhisperModel
+          m = WhisperModel("medium", device="cpu", compute_type="int8")
+          for a in os.environ["ARQ"].split():
+              segs, _ = m.transcribe(a, language=os.environ["LING"], word_timestamps=True, beam_size=5, vad_filter=False)
+              W = [[w.word.strip(), round(w.start, 3), round(w.end, 3)] for s in segs for w in s.words]
+              nome = a.replace("/", "__")
+              json.dump(W, open(f"saida/{nome}.json", "w"), ensure_ascii=False)
+              print(a, len(W), "palavras")
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: transcricao, path: saida/*.json, retention-days: 3 }
