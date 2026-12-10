@@ -81,7 +81,7 @@ const Captions: React.FC = () => {
   if (!c) return null;
   return (
     <AbsoluteFill>
-      <div style={{ position: "absolute", top: 1170, left: 0, width: 1080, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 22px", padding: "0 70px", boxSizing: "border-box" }}>
+      <div style={{ position: "absolute", top: 1400, left: 0, width: 1080, display: "flex", justifyContent: "center", flexWrap: "wrap", gap: "0 22px", padding: "0 70px", boxSizing: "border-box" }}>
         {c.words.map(([w, a], i) => {
           const k = Math.max(0, Math.min(1, (t - (a - 0.06)) / 0.22));
           return (

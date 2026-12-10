@@ -157,7 +157,7 @@ export class NameWorld {
       { shirt: "#556070", skin: "#f1c7a0", hat: "hair" as const, hair: "#2a201a" }, { shirt: "#8a6a50", skin: "#c99067", hat: "cap" as const, hatCol: "#3a3a44" },
       { shirt: "#6a5a7a", skin: "#ffe0bf", hat: "bun" as const, hair: "#c9893a", skirt: true }, { shirt: "#4a6a5a", skin: "#8a5a3c", hat: "curly" as const, hair: "#1d1612" },
     ];
-    wl.forEach((l, i) => { const c = new Char(l); R.add(c.root); this.walkers.push({ c, x0: [-7, 4, -2, 9][i], z: 1.65 + (i % 2) * 0.5, sp: 0.95 + (i % 3) * 0.12, dir: i % 2 ? -1 : 1 }); });
+    wl.forEach((l, i) => { const c = new Char(l); R.add(c.root); this.walkers.push({ c, x0: [-7, 4, -2, 9][i], z: 1.6 + (i % 2) * 0.3, sp: 0.95 + (i % 3) * 0.12, dir: i % 2 ? -1 : 1 }); });
     // folhas
     for (let i = 0; i < 46; i++) {
       const m = new THREE.Mesh(leafGeo, new THREE.MeshBasicMaterial({ color: LEAF_COLS[i % 4], side: THREE.DoubleSide }));
@@ -226,17 +226,17 @@ export class NameWorld {
     (skyMat.uniforms.sunDir.value as THREE.Vector3).copy(sunDir);
     (skyMat.uniforms.sunCol.value as THREE.Color).set(L === "dusk" ? "#ffd29a" : "#dfe8ff");
     skyMat.uniforms.sunK.value = L === "dusk" ? 1 : L === "night" ? 0.25 : 0;
-    this.hemi.color.set(L === "dusk" ? "#a8b4e0" : L === "cool" ? "#e4ebf5" : "#5a6aa8");
+    this.hemi.color.set(L === "dusk" ? "#c4cce8" : L === "cool" ? "#e4ebf5" : "#6a7ab8");
     this.hemi.groundColor.set(L === "dusk" ? "#6a5068" : L === "cool" ? "#8a8a88" : "#141a30");
-    this.hemi.intensity = L === "dusk" ? 0.75 : L === "cool" ? 1.15 : 0.32;
-    this.sun.color.set(L === "dusk" ? "#ffad66" : L === "cool" ? "#eef3fb" : "#8fa6e0");
-    this.sun.intensity = L === "dusk" ? 2.6 : L === "cool" ? 1.3 : 0.45;
+    this.hemi.intensity = L === "dusk" ? 1.0 : L === "cool" ? 1.15 : 0.55;
+    this.sun.color.set(L === "dusk" ? "#ffc896" : L === "cool" ? "#eef3fb" : "#9fb4f0");
+    this.sun.intensity = L === "dusk" ? 1.5 : L === "cool" ? 1.3 : 0.7;
     const focus = c.look.clone();
     this.sun.position.copy(focus).addScaledVector(sunDir, 60); this.sun.target.position.copy(focus);
     const sc = this.sun.shadow.camera; const Rr = s.id === 6 ? 16 : 9;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 5; sc.far = 140; sc.updateProjectionMatrix();
     const night = L === "night";
-    this.lamp.intensity = night ? 14 : 0;
+    this.lamp.intensity = night ? 22 : 0;
     (this.lampBulb.material as THREE.MeshBasicMaterial).color.set(night ? new THREE.Color("#ffd9a0").multiplyScalar(3) : new THREE.Color("#d8d2c4"));
     (this.water.material as THREE.MeshToonMaterial).color.set(L === "dusk" ? "#6a5f8a" : night ? "#141c38" : "#4a6280");
     this.fog.color.set(hor); this.fog.near = night ? 15 : 35; this.fog.far = night ? 90 : 220;
@@ -252,8 +252,8 @@ export class NameWorld {
       // o amigo fala; "você" escuta e sorri, às vezes responde
       const fTalk = flap(T.eines, T.aussprechen + 0.85) + flap(5.0, 6.2) + flap(16.3, 18.6) + flap(T.verrueckt, T.jemand2 + 0.6);
       const yTalk = flap(19.2, 19.2) ;
-      this.friend.pose({ t, face: fTalk > 0 ? "talk" : "smile", mouth: fTalk, blink: blink(1), tilt: 0.06, armR: 0.3, fwdR: fTalk > 0 ? 0.5 + Math.sin(t * 2) * 0.1 : 0.35, elbowR: 1.2, fwdL: 0.35, elbowL: 1.1 });
-      this.you.pose({ t: t + 1.3, face: yTalk > 0 ? "talk" : "smile", mouth: yTalk, blink: blink(2), tilt: -0.1 + Math.sin(t * 0.7) * 0.03, nod: 0.06, fwdL: 0.35, elbowL: 1.1, fwdR: 0.35, elbowR: 1.1 });
+      this.friend.pose({ t, face: fTalk > 0 ? "talk" : "smile", mouth: fTalk, blink: blink(1), tilt: 0.06, armR: 0.2, fwdR: fTalk > 0 ? 0.45 + Math.sin(t * 2) * 0.1 : 0.2, elbowR: 0.7, fwdL: 0.2, elbowL: 0.6 });
+      this.you.pose({ t: t + 1.3, face: yTalk > 0 ? "talk" : "smile", mouth: yTalk, blink: blink(2), tilt: -0.1 + Math.sin(t * 0.7) * 0.03, nod: 0.06, fwdL: 0.2, elbowL: 0.6, fwdR: 0.2, elbowR: 0.6 });
       this.friend.root.rotation.y = Math.PI - 0.25; this.you.root.rotation.y = Math.PI + 0.2;
       sit(this.friend, 0.47); sit(this.you, 0.47);
     }
@@ -317,18 +317,18 @@ export class NameWorld {
 type Cam = { pos: THREE.Vector3; look: THREE.Vector3; fov: number; roll: number };
 type Key = { t: number; pos: [number, number, number]; look: [number, number, number]; fov: number; roll?: number };
 // primeiro quadro = último quadro (loop): de frente pros dois no banco, o pôr do sol atrás da câmera
-const HERO: Key = { t: 0, pos: [0.3, 1.25, -2.6], look: [0.05, 1.05, 0], fov: 38 };
+const HERO: Key = { t: 0, pos: [0.35, 1.45, -4.3], look: [0.0, 1.0, 0], fov: 38 };
 const KEYS: Record<number, Key[]> = {
-  1: [HERO, { t: 4.5, pos: [0.22, 1.22, -2.15], look: [0.02, 1.05, 0], fov: 36 }],
-  2: [{ t: 4.5, pos: [6.0, 2.6, 6.5], look: [0, 0.8, 0.5], fov: 40 }, { t: 6.4, pos: [5.4, 2.9, 6.9], look: [0, 0.8, 0.5], fov: 39 }],
-  3: [{ t: 6.4, pos: [PX - 9.2, 1.4, 3.2], look: [PX - 9.6, 1.1, -0.8], fov: 40 }, { t: 8.25, pos: [PX - 7.6, 1.4, 3.1], look: [PX - 7.9, 1.1, -0.8], fov: 40 }],
-  4: [{ t: 8.25, pos: [PX - 8.6, 1.35, 1.8], look: [PX - 9.6, 1.3, -5.4], fov: 40 }, { t: 9.65, pos: [PX - 8.8, 1.35, 1.4], look: [PX - 9.6, 1.35, -5.4], fov: 38 }],
-  5: [{ t: 9.65, pos: [PX + 6.0, 1.5, 0.6], look: [PX + 6.0, 1.35, -2.2], fov: 38 }, { t: 12.15, pos: [PX + 6.0, 1.48, 0.1], look: [PX + 6.0, 1.35, -2.2], fov: 35 }],
-  6: [{ t: 12.15, pos: [PX + 2, 2.2, 9.5], look: [PX - 2, 1.2, -3], fov: 46 }, { t: 16.0, pos: [PX - 1, 4.6, 11.5], look: [PX - 2, 1.6, -3], fov: 46 }],
-  7: [{ t: 16.0, pos: [0.15, 1.15, 2.6], look: [0, 1.0, -5], fov: 40 }, { t: 19.15, pos: [0.1, 1.2, 3.3], look: [0, 1.1, -5], fov: 40 }],
-  8: [{ t: 19.15, pos: [0.9, 1.3, 3.0], look: [0.3, 0.7, 0], fov: 40 }, { t: 22.9, pos: [0.8, 1.35, 2.5], look: [0.3, 0.75, 0], fov: 38 }],
+  1: [HERO, { t: 4.5, pos: [0.28, 1.42, -3.7], look: [0.0, 1.0, 0], fov: 37 }],
+  2: [{ t: 4.5, pos: [7.5, 3.2, 8.5], look: [0, 0.9, 0.5], fov: 40 }, { t: 6.4, pos: [6.9, 3.5, 9.0], look: [0, 0.9, 0.5], fov: 39 }],
+  3: [{ t: 6.4, pos: [PX - 5.6, 1.6, 4.4], look: [PX - 9.4, 1.2, -0.8], fov: 40 }, { t: 8.25, pos: [PX - 4.4, 1.6, 4.2], look: [PX - 7.8, 1.2, -0.8], fov: 40 }],
+  4: [{ t: 8.25, pos: [PX - 8.4, 1.5, 3.2], look: [PX - 9.6, 1.3, -5.4], fov: 40 }, { t: 9.65, pos: [PX - 8.6, 1.5, 2.6], look: [PX - 9.6, 1.35, -5.4], fov: 38 }],
+  5: [{ t: 9.65, pos: [PX + 6.0, 1.7, 2.4], look: [PX + 6.0, 1.25, -2.2], fov: 40 }, { t: 12.15, pos: [PX + 6.0, 1.68, 1.8], look: [PX + 6.0, 1.25, -2.2], fov: 38 }],
+  6: [{ t: 12.15, pos: [PX + 3, 2.4, 10.5], look: [PX + 1, 1.2, -3], fov: 46 }, { t: 16.0, pos: [PX + 1, 4.8, 12.5], look: [PX + 1, 1.6, -3], fov: 46 }],
+  7: [{ t: 16.0, pos: [0.1, 1.45, 4.3], look: [0, 1.0, -5], fov: 40 }, { t: 19.15, pos: [0.05, 1.5, 5.1], look: [0, 1.1, -5], fov: 40 }],
+  8: [{ t: 19.15, pos: [2.4, 2.1, 5.6], look: [0.6, 1.3, 0], fov: 42 }, { t: 22.9, pos: [2.2, 2.0, 5.0], look: [0.6, 1.3, 0], fov: 40 }],
   9: [{ t: 22.9, pos: [3.5, 3.4, 7.5], look: [0.4, 0.8, 0], fov: 40 }, { t: 26.2, pos: [4.5, 4.6, 10.0], look: [0.4, 0.8, -0.5], fov: 40 }],
-  10: [{ t: 26.2, pos: [0.42, 1.32, -3.6], look: [0.05, 1.05, 0], fov: 40 }, { ...HERO, t: DUR }],
+  10: [{ t: 26.2, pos: [0.5, 1.5, -5.4], look: [0.0, 1.0, 0], fov: 40 }, { ...HERO, t: DUR }],
 };
 export const camAt = (t: number): Cam => {
   const s = shotAt(t), ks = KEYS[s.id];
